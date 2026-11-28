@@ -33,6 +33,18 @@ pub struct Preferences {
     /// 上次打开的文件，供启动时自动恢复
     #[serde(default)]
     pub last_opened_path: Option<String>,
+    /// 启动时自动检查更新
+    #[serde(default = "default_auto_check_update")]
+    pub auto_check_update: bool,
+    /// 上次自动检查更新的时间（秒级时间戳），用于「每天最多检查一次」
+    #[serde(default)]
+    pub last_update_check_at: Option<i64>,
+    /// 上次提示过的版本，同版本不重复打扰
+    #[serde(default)]
+    pub last_prompted_version: Option<String>,
+    /// 上次提示更新的时间（秒级时间戳）
+    #[serde(default)]
+    pub last_prompted_at: Option<i64>,
 }
 
 fn default_language() -> String {
@@ -65,6 +77,9 @@ fn default_sidebar_tab() -> String {
 fn default_code_highlight() -> bool {
     true
 }
+fn default_auto_check_update() -> bool {
+    true
+}
 
 impl Default for Preferences {
     fn default() -> Self {
@@ -81,6 +96,10 @@ impl Default for Preferences {
             code_highlight: default_code_highlight(),
             last_dir: None,
             last_opened_path: None,
+            auto_check_update: default_auto_check_update(),
+            last_update_check_at: None,
+            last_prompted_version: None,
+            last_prompted_at: None,
         }
     }
 }

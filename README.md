@@ -34,6 +34,7 @@
 - **明暗主题**：浅色 / 深色 / 跟随系统
 - **中文界面**：默认中文，可切换英文
 - **大文件优化**：5 万字以上分片渲染，打开不冻结并显示进度
+- **检查更新**：设置里可手动检查；启动后自动检查（每天最多一次，可关闭）。桌面端在应用内下载安装并自动重启，安卓端跳转 Releases 页下载 APK 覆盖安装
 
 ### 桌面端专属
 
@@ -150,6 +151,37 @@ apksigner sign --ks <keystore> --out release/LiteMD-android-arm64.apk <unsigned.
 ```
 
 > 发布到 GitHub Releases 时，资产文件名必须与上表完全一致（`LiteMD-win-x64-setup.exe`、`LiteMD-android-arm64.apk`），README 里的 `releases/latest/download/...` 直链才有效。
+
+### 检查更新与发布
+
+桌面端使用 Tauri 官方 updater：请求 `releases/latest/download/latest.json` 比对版本，应用内下载安装包、校验签名后静默安装并重启。首次配置：
+
+1. 生成签名密钥对（只需一次，交互式输入空密码即可）：
+
+```powershell
+npm run tauri -- signer generate -w "$env:USERPROFILE\.tauri\litemd.key"
+```
+
+2. 把生成的 `litemd.key.pub` 文件内容填进 `src-tauri/tauri.conf.json` 的 `plugins.updater.pubkey`（当前已填入本机生成的公钥，换机器时需对应私钥）。私钥文件必须自行备份，**不要入库**。
+3. 打包前提供私钥，否则 `tauri build` 因无法生成 `.sig` 而失败：
+
+```powershell
+$env:TAURI_SIGNING_PRIVATE_KEY = Get-Content "$env:USERPROFILE\.tauri\litemd.key" -Raw
+$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = "<私钥密码>"
+npm run build:win
+```
+
+私钥密码在生成时设定，自行保管，不要写进仓库；丢失私钥或密码后已发布版本将无法再自动升级。注意打包签名只读 `TAURI_SIGNING_PRIVATE_KEY`（填私钥内容），`TAURI_SIGNING_PRIVATE_KEY_PATH` 在 `tauri build` 阶段不生效。
+
+4. 发布新版本时：
+
+- 同步修改 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 三处版本号，并打 tag `vX.Y.Z`；
+- 上传 `LiteMD-win-x64-setup.exe`、`LiteMD-win-x64-setup.exe.sig`、`latest.json` 三个资产（`latest.json` 由 `npm run build:win` 生成，其 `url` 指向 `releases/download/vX.Y.Z/LiteMD-win-x64-setup.exe`）；
+- 需要写入更新说明时，打包前设置 `$env:UPDATE_NOTES = "修复…"`，内容会进 `latest.json` 的 `notes`。
+
+检查更新地址固定为 `releases/latest/download/latest.json`，因此每次发布都必须把 `latest.json` 作为资产上传；私钥一旦丢失，已发布版本将无法再自动升级。
+
+安卓端不使用官方 updater（不支持），改为请求 GitHub Releases API 比对 tag 版本，提示后打开下载页手动安装 APK。发布时除 tag 需为 `vX.Y.Z` 外无需额外文件。
 
 体积相关：Rust 侧开启了 `lto`、`codegen-units=1`、`opt-level="z"`、`strip`、`panic="abort"`；安卓 release 额外开启 `isMinifyEnabled` + `isShrinkResources`。改这些配置前先量一遍产物大小，别凭感觉调。
 

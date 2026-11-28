@@ -1,6 +1,6 @@
 [package]
 name = "litemd"
-version = "1.0.0"
+version = "1.0.1"
 description = "轻量级 Markdown 阅读器"
 authors = ["liHaiTao"]
 edition = "2021"
@@ -20,6 +20,10 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 md-5 = "0.10"
 chrono = "0.4"
+
+# 桌面专属：应用内检查更新 / 下载安装（官方 updater 不支持安卓，安卓走前端检测）
+[target.'cfg(not(target_os = "android"))'.dependencies]
+tauri-plugin-updater = "2"
 
 # Windows 专属：ShellExecuteW 原样传参给 explorer（仅桌面，避免安卓编译引入）
 [target.'cfg(windows)'.dependencies]

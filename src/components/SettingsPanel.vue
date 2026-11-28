@@ -1,14 +1,20 @@
 <script setup>
+import { computed } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 import { useAppStore } from '../stores/app'
 import { useTheme } from '../composables/useTheme'
 import { useFont } from '../composables/useFont'
+import { useUpdater } from '../composables/useUpdater'
 import { useI18n } from '../utils/i18n'
 
 const store = useAppStore()
 const theme = useTheme()
 const font = useFont()
 const { t } = useI18n()
+const { checkForUpdate } = useUpdater()
+
+/** 检查更新进行中：按钮置灰防重复点击 */
+const checking = computed(() => store.updateStatus === 'checking')
 
 /** 字体族候选（自用软件，固定中文常用字体） */
 const FONTS = {
@@ -60,6 +66,22 @@ function setMaxWidth(value) {
 function toggleCodeHighlight() {
   store.preferences.codeHighlight = !store.preferences.codeHighlight
   save()
+}
+
+/** 启动时自动检查更新开关 */
+function toggleAutoCheck() {
+  store.preferences.autoCheckUpdate = !store.preferences.autoCheckUpdate
+  save()
+}
+
+/** 手动检查更新：无新版本也会给出提示 */
+function checkUpdateNow() {
+  checkForUpdate()
+}
+
+/** 已发现新版本时，从设置面板再打开更新弹窗 */
+function openUpdateDialog() {
+  if (store.updateInfo) store.updateDialogOpen = true
 }
 </script>
 
@@ -148,6 +170,37 @@ function toggleCodeHighlight() {
               <span class="switch-slider"></span>
             </label>
           </div>
+        </div>
+
+        <div class="settings-section">{{ t('about') }}</div>
+
+        <div class="setting-row">
+          <span class="setting-label">{{ t('version') }}</span>
+          <div class="setting-control setting-inline">
+            <span class="setting-value">{{ store.appVersion || '-' }}</span>
+            <button class="small-btn" :disabled="checking" @click="checkUpdateNow">
+              {{ checking ? t('updateChecking') : t('updateCheck') }}
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">{{ t('autoCheckUpdate') }}</span>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" :checked="store.preferences.autoCheckUpdate" @change="toggleAutoCheck" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div
+          v-if="store.updateNotice"
+          class="update-notice"
+          :class="{ clickable: store.updateInfo }"
+          @click="openUpdateDialog"
+        >
+          {{ store.updateNotice }}
         </div>
       </div>
     </div>

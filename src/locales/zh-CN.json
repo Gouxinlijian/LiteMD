@@ -58,5 +58,19 @@
   "wifiOff": "手机未连接 Wi-Fi，请检查网络后重试",
   "stopAndClose": "关闭并停止服务",
   "copyFailed": "复制失败，长按地址手动复制",
-  "wifiEmuHint": "连不上时（模拟器必须）：电脑执行 adb forward tcp:{port} tcp:{port}，再访问 http://127.0.0.1:{port}/?k={token}"
+  "wifiEmuHint": "连不上时（模拟器必须）：电脑执行 adb forward tcp:{port} tcp:{port}，再访问 http://127.0.0.1:{port}/?k={token}",
+  "about": "关于",
+  "version": "版本",
+  "autoCheckUpdate": "启动时自动检查更新",
+  "updateCheck": "检查更新",
+  "updateChecking": "正在检查…",
+  "updateAvailable": "发现新版本",
+  "updateLatest": "已是最新版本",
+  "updateFailed": "检查更新失败",
+  "updateNow": "立即更新",
+  "updateDownload": "去下载",
+  "updateDownloading": "正在下载…",
+  "updateLater": "稍后",
+  "updateCurrentVersion": "当前版本",
+  "updateAndroidHint": "安卓端将打开下载页，下载 APK 后覆盖安装即可，阅读进度和书签不会丢失。"
 }

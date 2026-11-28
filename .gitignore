@@ -6,6 +6,9 @@ src-tauri/target/
 .DS_Store
 .idea/
 
+# 本机签名配置：私钥路径与密码，绝不入库
+signing.env.json
+
 # 交付产物：安装包 / APK 体积大且每次替换，不入库
 release/
 

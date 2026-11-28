@@ -204,6 +204,26 @@ class FileOpenerPlugin(private val activity: Activity) : Plugin(activity) {
         invoke.resolve(JSObject().apply { put("ip", ip) })
     }
 
+    // ---------- 外部链接 ----------
+
+    @InvokeArg
+    class OpenUrlArgs {
+        var url: String = ""
+    }
+
+    /** 用系统浏览器打开链接（检查更新后的下载页） */
+    @Command
+    fun openUrl(invoke: Invoke) {
+        try {
+            val args = invoke.parseArgs(OpenUrlArgs::class.java)
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(args.url))
+            activity.startActivity(intent)
+            invoke.resolve()
+        } catch (e: Exception) {
+            invoke.reject(e.message ?: "打开链接失败")
+        }
+    }
+
     // ---------- 私有目录导入实现 ----------
 
     /** 读 uri 内容写入私有目录，返回本地路径 */

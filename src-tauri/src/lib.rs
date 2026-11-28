@@ -22,11 +22,13 @@ pub fn run() {
     // 2. 单实例：仅桌面（Android 无此模型），cfg 块避免属性插在方法链中间
     #[cfg(not(target_os = "android"))]
     {
-        builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            if let Some(path) = args.get(1) {
-                let _ = app.emit("open-file", path);
-            }
-        }));
+        builder = builder
+            .plugin(tauri_plugin_updater::Builder::new().build())
+            .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+                if let Some(path) = args.get(1) {
+                    let _ = app.emit("open-file", path);
+                }
+            }));
     }
 
     // 3. 命令注册：invoke_handler 是「替换」语义，不能分段多次调用；
@@ -56,6 +58,7 @@ pub fn run() {
             commands::window::save_window_state,
             commands::preferences::load_preferences,
             commands::preferences::save_preferences,
+            commands::update::open_url,
         ]);
     }
 
@@ -79,6 +82,9 @@ pub fn run() {
             commands::window::save_window_state,
             commands::preferences::load_preferences,
             commands::preferences::save_preferences,
+            commands::update::check_update,
+            commands::update::install_update,
+            commands::update::open_url,
         ]);
     }
 

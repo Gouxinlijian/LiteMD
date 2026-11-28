@@ -20,6 +20,13 @@ export const useAppStore = defineStore('app', {
     isFullscreen: false,       // 全屏阅读模式
     mobileImmersive: false,    // 移动端沉浸阅读：隐藏上下栏，仅正文
     theme: 'light',            // 当前实际主题 light|dark
+    appVersion: '',            // 当前应用版本（启动时读取）
+    updateInfo: null,          // 发现的新版本 { version, notes, date, url }
+    updateStatus: 'idle',      // idle | checking | downloading | error
+    updateProgress: 0,         // 下载进度百分比
+    updateError: '',           // 更新失败原因
+    updateNotice: '',          // 设置面板内的检查结果提示
+    updateDialogOpen: false,   // 更新弹窗
   }),
 
   getters: {

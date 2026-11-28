@@ -9,6 +9,7 @@ import { useTheme } from './composables/useTheme'
 import { useFont } from './composables/useFont'
 import { progressController } from './composables/useProgress'
 import { contextMenu } from './composables/useContextMenu'
+import { useUpdater } from './composables/useUpdater'
 import { useI18n } from './utils/i18n'
 import { isAndroid } from './utils/platform'
 import TopBar from './components/TopBar.vue'
@@ -17,6 +18,7 @@ import Reader from './components/Reader.vue'
 import StatusBar from './components/StatusBar.vue'
 import SearchBar from './components/SearchBar.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
+import UpdateDialog from './components/UpdateDialog.vue'
 import ContextMenu from './components/ContextMenu.vue'
 import MobileLayout from './components/mobile/MobileLayout.vue'
 
@@ -24,6 +26,7 @@ const store = useAppStore()
 const { openDialog, openByPath, refreshRecent, loadFile } = useFiles()
 const theme = useTheme()
 const font = useFont()
+const { initUpdater, checkForUpdate } = useUpdater()
 const { t } = useI18n()
 
 const isDragging = ref(false)
@@ -49,6 +52,12 @@ onMounted(async () => {
   font.applyFamily()
   applyTypography()
   await refreshRecent()
+
+  // 1a. 版本信息 + 启动 3 秒后自动检查更新（每天一次，设置里可关）
+  await initUpdater()
+  if (store.preferences.autoCheckUpdate) {
+    setTimeout(() => checkForUpdate({ silent: true }), 3000)
+  }
 
   // 2. 桌面：命令行参数打开优先，否则恢复上次阅读文档
   //    安卓：恢复上次打开的文档（私有目录路径持久有效）
@@ -438,5 +447,6 @@ async function openNextRecent() {
 
   <SearchBar v-show="store.searchOpen" />
   <SettingsPanel v-if="store.settingsOpen" @close="store.settingsOpen = false" />
+  <UpdateDialog />
   <ContextMenu />
 </template>

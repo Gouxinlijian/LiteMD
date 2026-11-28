@@ -510,6 +510,121 @@ button {
   transform: translateX(18px);
 }
 
+/* 设置面板分组标题 */
+.settings-section {
+  margin: 14px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 检查更新结果提示 */
+.update-notice {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.update-notice.clickable {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+/* ===== 更新弹窗 ===== */
+.update-panel {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+}
+
+.update-versions {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.update-arrow {
+  margin: 0 6px;
+}
+.update-versions strong {
+  color: var(--accent-color);
+}
+
+.update-notes {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.update-hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.update-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.update-progress .progress-track {
+  flex: 1;
+}
+.update-percent {
+  min-width: 40px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.update-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e81123;
+  word-break: break-word;
+}
+
+.update-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.primary-btn {
+  padding: 4px 14px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.primary-btn:hover {
+  opacity: 0.9;
+}
+.primary-btn:disabled,
+.small-btn:disabled,
+.icon-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* ===== 空状态 ===== */
 .reader-empty {
   flex: 1;

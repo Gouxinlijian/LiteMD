@@ -58,5 +58,19 @@
   "wifiOff": "Wi-Fi not connected. Check the network and retry.",
   "stopAndClose": "Stop & Close",
   "copyFailed": "Copy failed, long-press the address",
-  "wifiEmuHint": "If it won't connect (required on emulators): run adb forward tcp:{port} tcp:{port} on the PC, then open http://127.0.0.1:{port}/?k={token}"
+  "wifiEmuHint": "If it won't connect (required on emulators): run adb forward tcp:{port} tcp:{port} on the PC, then open http://127.0.0.1:{port}/?k={token}",
+  "about": "About",
+  "version": "Version",
+  "autoCheckUpdate": "Check for updates on startup",
+  "updateCheck": "Check Now",
+  "updateChecking": "Checking…",
+  "updateAvailable": "New version",
+  "updateLatest": "You are up to date",
+  "updateFailed": "Update check failed",
+  "updateNow": "Update Now",
+  "updateDownload": "Download",
+  "updateDownloading": "Downloading…",
+  "updateLater": "Later",
+  "updateCurrentVersion": "Current version",
+  "updateAndroidHint": "The download page will open. Install the APK over the current app; reading progress and bookmarks are kept."
 }
