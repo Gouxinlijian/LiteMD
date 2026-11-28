@@ -34,7 +34,7 @@
 - **明暗主题**：浅色 / 深色 / 跟随系统
 - **中文界面**：默认中文，可切换英文
 - **大文件优化**：5 万字以上分片渲染，打开不冻结并显示进度
-- **检查更新**：设置里可手动检查；启动后自动检查（每天最多一次，可关闭）。桌面端在应用内下载安装并自动重启，安卓端跳转 Releases 页下载 APK 覆盖安装
+- **检查更新**：设置里可手动检查；启动后自动检查（每天最多一次，可关闭）。桌面端在应用内下载安装并自动重启，安卓端直接下载 APK 覆盖安装
 
 ### 桌面端专属
 
@@ -143,12 +143,30 @@ npm run tauri android build -- --apk --split-per-abi --target aarch64
 
 Windows 安装包默认落在 `src-tauri/target/release/bundle/nsis/`，由 `scripts/collect_release.mjs` 在构建后搬到 `release/` 并改名、清旧包。单独跑 `npm run tauri build` 不会搬运，需再执行 `node scripts/collect_release.mjs`。
 
-Android 产物是未签名 APK，需自行签名后改名：
+Android 产物是未签名 APK，签名证书固定在 `android-signing/litemd-release.jks`（别名 `litemd`，已入库，密码见本机 `signing.env.json`，**换证书会导致老用户无法覆盖安装**）。
 
-```bash
-# 产物：src-tauri/gen/android/app/build/outputs/apk/arm64/release/app-arm64-release-unsigned.apk
-apksigner sign --ks <keystore> --out release/LiteMD-android-arm64.apk <unsigned.apk>
+```powershell
+# 1. 编译 Rust 原生库（Windows 未开启开发者模式时，Tauri 会在符号链接处报错，但 .so 已生成）
+npm run tauri android build -- --apk --split-per-abi --target aarch64
+
+# 2. 手动复制 .so 绕过符号链接
+copy src-tauri\target\aarch64-linux-android\release\liblitemd_lib.so `
+  src-tauri\gen\android\app\src\main\jniLibs\arm64-v8a\
+
+# 3. 打包（跳过 Gradle 里的 Rust 任务）
+cd src-tauri\gen\android
+.\gradlew.bat assembleArm64Release -x rustBuildArm64Release
+cd ..\..\..
+
+# 4. 签名
+& "$env:ANDROID_HOME\build-tools\36.0.0\apksigner.bat" sign `
+  --ks android-signing\litemd-release.jks --ks-key-alias litemd `
+  --ks-pass "pass:<密码>" --key-pass "pass:<密码>" `
+  --out release\LiteMD-android-arm64.apk `
+  src-tauri\gen\android\app\build\outputs\apk\arm64\release\app-arm64-release-unsigned.apk
 ```
+
+开启 Windows 开发者模式后，第 1 步可直接产出，可省略第 2、3 步（仍需第 4 步签名）。
 
 > 发布到 GitHub Releases 时，资产文件名必须与上表完全一致（`LiteMD-win-x64-setup.exe`、`LiteMD-android-arm64.apk`），README 里的 `releases/latest/download/...` 直链才有效。
 
@@ -181,7 +199,7 @@ npm run build:win
 
 检查更新地址固定为 `releases/latest/download/latest.json`，因此每次发布都必须把 `latest.json` 作为资产上传；私钥一旦丢失，已发布版本将无法再自动升级。
 
-安卓端不使用官方 updater（不支持），改为请求 GitHub Releases API 比对 tag 版本，提示后打开下载页手动安装 APK。发布时除 tag 需为 `vX.Y.Z` 外无需额外文件。
+安卓端不使用官方 updater（不支持），改为请求 GitHub Releases API 比对 tag 版本，提示后直接下载 `LiteMD-android-arm64.apk` 覆盖安装（Android 系统不允许静默安装，最后一步需用户确认）。发布时除 tag 需为 `vX.Y.Z` 且 APK 资产名保持一致外，无需额外文件。
 
 体积相关：Rust 侧开启了 `lto`、`codegen-units=1`、`opt-level="z"`、`strip`、`panic="abort"`；安卓 release 额外开启 `isMinifyEnabled` + `isShrinkResources`。改这些配置前先量一遍产物大小，别凭感觉调。
 

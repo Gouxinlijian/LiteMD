@@ -72,5 +72,5 @@
   "updateDownloading": "Downloading…",
   "updateLater": "Later",
   "updateCurrentVersion": "Current version",
-  "updateAndroidHint": "The download page will open. Install the APK over the current app; reading progress and bookmarks are kept."
+  "updateAndroidHint": "The APK will download directly. Open it to install over the current app; reading progress and bookmarks are kept."
 }

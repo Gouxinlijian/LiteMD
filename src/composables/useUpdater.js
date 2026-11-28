@@ -8,6 +8,8 @@ import { isAndroid } from '../utils/platform'
 /** GitHub 仓库：安卓端用它比对版本，桌面端由 Rust updater 读 latest.json */
 const RELEASES_API = 'https://api.github.com/repos/Gouxinlijian/LiteMD/releases/latest'
 const RELEASES_PAGE = 'https://github.com/Gouxinlijian/LiteMD/releases/latest'
+/** 安卓安装包直链：点「去下载」直接开始下载，省掉在 Releases 页里找包 */
+const ANDROID_APK_URL = `${RELEASES_PAGE}/download/LiteMD-android-arm64.apk`
 /** 自动检查间隔：24 小时内只检查、只提示一次 */
 const CHECK_INTERVAL = 24 * 60 * 60
 
@@ -73,11 +75,16 @@ export function useUpdater() {
     const data = await res.json()
     const tag = data.tag_name || data.name || ''
     if (!tag || compareVersion(tag, store.appVersion) <= 0) return null
+    // 该 Release 必须真的带了 APK 才提示，避免下载链接 404
+    const apk = Array.isArray(data.assets)
+      ? data.assets.find((a) => a.name === 'LiteMD-android-arm64.apk')
+      : null
+    if (!apk) return null
     return {
       version: String(tag).replace(/^v/i, ''),
       notes: data.body || '',
       date: data.published_at || '',
-      url: data.html_url || RELEASES_PAGE,
+      url: apk.browser_download_url || ANDROID_APK_URL,
     }
   }
 
