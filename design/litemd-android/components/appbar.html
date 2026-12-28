@@ -1,0 +1,15 @@
+<header class="m-appbar">
+  <a class="m-appbar-back" data-if="back" href="{{back | }}" aria-label="返回">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-left-outline"></use></svg>
+  </a>
+  <div class="m-appbar-title">{{title}}</div>
+  <div class="m-appbar-actions"><slot></slot></div>
+</header>
+<style>
+  .m-appbar { flex: none; display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 6px 0 2px; background: var(--reading-paper); }
+  .m-appbar .m-appbar-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--reading-ink); }
+  .m-appbar .m-appbar-back:active { background: color-mix(in oklch, var(--color-text) 7%, transparent); }
+  .m-appbar .m-appbar-back .icon { width: 23px; height: 23px; }
+  .m-appbar .m-appbar-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: var(--reading-ink); font-family: var(--font-serif); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .m-appbar .m-appbar-actions { display: flex; align-items: center; flex: none; }
+</style>

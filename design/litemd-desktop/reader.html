@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>阅读 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <c-titlebar title="简单阅读，专注当下 — LiteMD" os="mac">
+      <a class="icon-btn" href="search.html" aria-label="文内搜索" title="文内搜索（⌘F）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="添加书签" title="添加书签（⌘D）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-sun-outline"></use></svg>
+      </button>
+      <a class="icon-btn" href="settings.html" aria-label="打开设置" title="设置（⌘,）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-titlebar>
+
+    <div class="workspace">
+      <c-sidebar active="toc">
+        <ol class="toc">
+          <li><a class="is-current" href="reader.html#s1"><span class="toc-num">01</span>先让页面安静</a>
+            <ol>
+              <li><a href="reader.html#s1-1"><span class="toc-num">1.1</span>一张纸的秩序</a></li>
+              <li><a href="reader.html#s1-2"><span class="toc-num">1.2</span>把选择留到需要时</a></li>
+            </ol>
+          </li>
+          <li><a href="reader.html#s2"><span class="toc-num">02</span>目录是阅读的地图</a>
+            <ol>
+              <li><a href="reader.html#s2-1"><span class="toc-num">2.1</span>当前位置，永远可见</a></li>
+            </ol>
+          </li>
+          <li><a href="reader.html#s3"><span class="toc-num">03</span>工具应当退后</a>
+            <ol>
+              <li><a href="reader.html#s3-1"><span class="toc-num">3.1</span>默认值也是设计</a></li>
+            </ol>
+          </li>
+        </ol>
+      </c-sidebar>
+
+      <main class="reader-scroll" aria-label="文档正文">
+        <article class="doc">
+          <header class="doc-head">
+            <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+            <h1>简单阅读，专注当下</h1>
+            <p class="doc-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+            <div class="doc-meta">
+              <span>LiteMD 设计组</span>
+              <span>2026 年 12 月 28 日</span>
+              <span>约 8 分钟</span>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <section id="s1">
+              <h2><span class="h-num">01</span>先让页面安静</h2>
+              <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签——没有任何一像素是为了展示装饰而存在的。</p>
+              <p>阅读器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+              <blockquote><p>好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+
+              <h3 id="s1-1">一张纸的秩序</h3>
+              <p>正文宽度默认 800px，行高 1.9。这个尺度不是为了看起来“杂志”，而是让每行落在 30 到 40 个汉字之间，眼睛回行不需要寻找下一行的开头。窗口再宽，文字栏也要保持自己的呼吸。</p>
+              <figure class="figure">
+<pre><code><span class="c-comment">// 文件变化时，优先回到章节锚点，其次才是百分比</span>
+<span class="c-key">fn</span> <span class="c-type">resolve_position</span>(progress, file_hash) -&gt; <span class="c-type">ResolvedPosition</span> {
+    <span class="c-key">if</span> progress.file_hash == file_hash {
+        <span class="c-key">return</span> progress.anchor;
+    }
+    <span class="c-comment">// 文档被改过：回退到百分比，不把读者丢到错误的位置</span>
+    progress.percent_or(0)
+}</code></pre>
+                <figcaption>图 1 · 阅读进度的恢复顺序：章节锚点 → 百分比 → 文首</figcaption>
+              </figure>
+
+              <h3 id="s1-2">把选择留到需要时</h3>
+              <p>阅读设置不是常驻面板。字号、行距、内容宽度与代码高亮，都收进 ⌘, 打开的设置窗口；它们会被记住，但不会在阅读时提醒你它们存在。</p>
+              <ul class="task-list">
+                <li class="is-done"><span class="task-box"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-check-outline"></use></svg></span><span>标题、正文、引用与代码块使用同一套字阶</span></li>
+                <li class="is-done"><span class="task-box"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-check-outline"></use></svg></span><span>文内搜索用朱砂色标出当前命中，其余命中退到浅染</span></li>
+                <li><span class="task-box"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-check-outline"></use></svg></span><span>大文件分片渲染时，进度出现在底部状态栏而不是弹窗里</span></li>
+              </ul>
+            </section>
+
+            <section id="s2">
+              <h2><span class="h-num">02</span>目录是阅读的地图</h2>
+              <p>长文档最需要的不是更多按钮，而是方位感。目录始终留在左侧，当前章节用一枚朱砂色的细竖线标记；滚动正文时它跟着更新，但不会跳动或打断视线。</p>
+              <h3 id="s2-1">当前位置，永远可见</h3>
+              <p>侧栏底部显示整篇文档的阅读进度；窗口底部的状态栏则保留文件名、字符数与剩余时间。两者一个回答“整篇读到哪”，一个回答“眼前在哪里”。</p>
+              <p>书签同样使用文本锚点，而不是固定的像素偏移。即使你换了字号、改了窗口大小，双击书签仍然会落回原来的段落。</p>
+            </section>
+
+            <section id="s3">
+              <h2><span class="h-num">03</span>工具应当退后</h2>
+              <p>搜索、主题、字号、全屏，这些工具都在需要时出现。它们没有消失，只是被放回应该在的位置：标题栏右侧的四个小图标，以及设置里一组有名字的开关。</p>
+              <h3 id="s3-1">默认值也是设计</h3>
+              <p>下面这些默认值并没有经过用户配置，它们是我们替读者做的第一轮筛选：</p>
+              <table>
+                <thead><tr><th>项目</th><th>默认值</th><th>为什么</th></tr></thead>
+                <tbody>
+                  <tr><td>正文宽度</td><td class="num">800 px</td><td>一屏约 36 个汉字，回行舒适</td></tr>
+                  <tr><td>行距</td><td class="num">1.9</td><td>给中文段落足够的上下呼吸</td></tr>
+                  <tr><td>字号</td><td class="num">16 px</td><td>与桌面系统正文一致，不低于 16</td></tr>
+                  <tr><td>代码高亮</td><td>开启</td><td>技术文档里，结构比颜色更重要</td></tr>
+                </tbody>
+              </table>
+              <p>快捷键保持系统习惯：<span class="key-hint">⌘F</span> 搜索、<span class="key-hint">⌘J</span> 侧栏、<span class="key-hint">⌘K</span> 目录、<span class="key-hint">⌘R</span> 最近、<span class="key-hint">⌘,</span> 设置。它们写在菜单和提示里，而不是印在界面上。</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg><code>~/Documents/LiteMD/设计手记.md</code></span>
+      <span class="status-right">
+        <span>已读 <strong>42%</strong></span>
+        <span class="sep"></span>
+        <span>1,840 字</span>
+        <span class="sep"></span>
+        <span>剩余约 5 分钟</span>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

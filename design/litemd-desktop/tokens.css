@@ -1,0 +1,106 @@
+/* LiteMD 设计变量 · 纸墨与朱印
+   界面是安静的桌面，正文是一张有呼吸的纸。 */
+:root {
+  --color-bg: #F3F0E9;
+  --color-surface: #FBF9F4;
+  --color-surface-2: #EAE5DA;
+  --color-text: #23211D;
+  --color-muted: #625A4E;
+  --color-line: #D8D0C1;
+  --color-line-subtle: oklch(35% 0.02 80 / 0.11);
+  --color-primary: #B0442C;
+  --color-primary-strong: #8E3522;
+  --color-primary-ink: #FFF7F0;
+  --color-primary-soft: color-mix(in oklch, var(--color-primary) 13%, transparent);
+  --color-accent: #2F5D6F;
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 12%, transparent);
+  --color-success: #3C6A48;
+  --color-warning: #9A6B24;
+  --color-danger: #A63B2E;
+
+  --reading-paper: #FBF9F4;
+  --reading-ink: #26231E;
+  --reading-muted: #72695C;
+  --reading-rule: #E3DCCD;
+  --color-hero: #26221C;
+  --color-hero-ink: #F7F1E5;
+  --color-hero-muted: #B9AE9D;
+  --color-hero-line: #453D31;
+  --color-hero-accent: #E0785C;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-display: var(--font-serif);
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 11.5px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 19px;
+  --text-xl: 25px;
+  --text-2xl: 32px;
+  --text-3xl: 42px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px oklch(25% 0.02 70 / 0.06), 0 2px 6px oklch(25% 0.02 70 / 0.05);
+  --shadow-md: 0 4px 12px oklch(25% 0.02 70 / 0.08), 0 12px 32px oklch(25% 0.02 70 / 0.08);
+  --shadow-lg: 0 2px 6px oklch(25% 0.02 70 / 0.07), 0 24px 56px -12px oklch(25% 0.02 70 / 0.22);
+  --highlight: inset 0 1px 0 oklch(100% 0 0 / 0.55);
+
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+[data-theme="dark"],
+[data-state="dark"] {
+  --color-bg: #171511;
+  --color-surface: #201D18;
+  --color-surface-2: #2A261F;
+  --color-text: #F1EBE0;
+  --color-muted: #ABA193;
+  --color-line: #3E382E;
+  --color-line-subtle: oklch(100% 0 0 / 0.08);
+  --color-primary: #E0785C;
+  --color-primary-strong: #F2A083;
+  --color-primary-ink: #1E130E;
+  --color-primary-soft: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  --color-accent: #8AB4C2;
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 15%, transparent);
+  --color-success: #86B18F;
+  --color-warning: #D8A650;
+  --color-danger: #E27D6E;
+
+  --reading-paper: #1B1813;
+  --reading-ink: #EDE7DB;
+  --reading-muted: #A59C8D;
+  --reading-rule: #3A342A;
+  --color-hero: #26221C;
+  --color-hero-ink: #F7F1E5;
+  --color-hero-muted: #B9AE9D;
+  --color-hero-line: #453D31;
+  --color-hero-accent: #E0785C;
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.35);
+  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.35), 0 12px 32px oklch(0% 0 0 / 0.3);
+  --shadow-lg: 0 2px 6px oklch(0% 0 0 / 0.3), 0 24px 56px -12px oklch(0% 0 0 / 0.6);
+  --highlight: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+}

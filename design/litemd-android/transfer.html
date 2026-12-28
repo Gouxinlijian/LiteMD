@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app 390x844">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>电脑传书 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="phone">
+    <c-statusbar></c-statusbar>
+    <c-appbar title="电脑传书" back="library.html"></c-appbar>
+
+    <main class="m-scroll m-transfer">
+      <span class="m-status-chip">服务已开启 · 等待接收</span>
+      <h1>在电脑上打开<br>这个地址</h1>
+      <p>手机和电脑连在同一个 Wi-Fi 下，在电脑浏览器里打开下面的地址，把 Markdown 文件拖进去即可。</p>
+
+      <div class="m-address">
+        <code>http://192.168.1.24:8737</code>
+        <button class="m-copy" type="button">复制</button>
+      </div>
+
+      <div class="m-qr-card">
+        <img class="m-qr" src="qr.svg" alt="电脑传书地址二维码">
+        <span class="m-qr-caption">用电脑浏览器扫描，或直接输入上方网址</span>
+      </div>
+
+      <ol class="m-steps">
+        <li>在电脑浏览器打开上方地址，手机无需安装额外软件</li>
+        <li>把 .md 文件拖进页面，或点击页面选择文件</li>
+        <li>手机上会自动打开收到的文档，阅读记录照常保存</li>
+      </ol>
+
+      <div class="m-transfer-foot">
+        <div><strong>传书服务</strong><span>离开页面后停止，不会在后台驻留</span></div>
+        <label class="switch" aria-label="传书服务">
+          <input type="checkbox" checked>
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </label>
+      </div>
+    </main>
+    <c-safe-bottom></c-safe-bottom>
+  </div>
+</body>
+</html>

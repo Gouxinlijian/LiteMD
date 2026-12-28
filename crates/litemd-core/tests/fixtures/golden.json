@@ -1,0 +1,498 @@
+{
+  "id": "golden",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "anchor": "阅读基线",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "阅读基线"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这是一段包含 "
+        },
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "加粗"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "、"
+        },
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "斜体"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "、"
+        },
+        {
+          "type": "strikethrough",
+          "children": [
+            {
+              "type": "text",
+              "text": "删除线"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "、"
+        },
+        {
+          "type": "code",
+          "text": "行内代码"
+        },
+        {
+          "type": "text",
+          "text": " 和 "
+        },
+        {
+          "type": "link",
+          "url": "https://example.com",
+          "title": "标题",
+          "children": [
+            {
+              "type": "text",
+              "text": "链接"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " 的正文。"
+        },
+        {
+          "type": "soft_break"
+        },
+        {
+          "type": "text",
+          "text": "第二行使用软换行；末尾两个空格产生硬换行。"
+        },
+        {
+          "type": "hard_break"
+        },
+        {
+          "type": "image",
+          "url": "images/sample.png",
+          "title": null,
+          "alt": "示例图片"
+        }
+      ]
+    },
+    {
+      "type": "block_quote",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "type": "text",
+              "text": "引用中的 "
+            },
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "重点"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": null,
+          "items": [
+            {
+              "checked": null,
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inlines": [
+                    {
+                      "type": "text",
+                      "text": "引用列表项"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "code_block",
+      "language": "rust",
+      "code": "fn main() {\n    println!(\"hello\");\n}\n"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "start": null,
+      "items": [
+        {
+          "checked": true,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "已完成任务"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "待办任务"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "普通列表项"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "start": 3,
+      "items": [
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "从三开始"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "下一项"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "alignments": [
+        "left",
+        "center",
+        "right"
+      ],
+      "header": [
+        [
+          {
+            "type": "text",
+            "text": "字段"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "对齐"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "说明"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "内容"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "code",
+              "text": "代码"
+            }
+          ],
+          [
+            {
+              "type": "link",
+              "url": "https://example.com",
+              "title": null,
+              "children": [
+                {
+                  "type": "text",
+                  "text": "链接"
+                }
+              ]
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "html",
+      "html": "<div class=\"raw\">原始 HTML</div>\n"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "anchor": "重复标题",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "重复标题"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "anchor": "重复标题-1",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "重复标题"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "anchor": "c-rust",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "C++ & Rust"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "start": null,
+      "items": [
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "link",
+                  "url": "#阅读基线",
+                  "title": null,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "阅读基线"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "link",
+                  "url": "#重复标题",
+                  "title": null,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "重复标题"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "link",
+                  "url": "#重复标题-1",
+                  "title": null,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "重复标题"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "checked": null,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "link",
+                  "url": "#c-rust",
+                  "title": null,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "C++ & Rust"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "脚注引用"
+        },
+        {
+          "type": "link",
+          "url": "脚注正文",
+          "title": null,
+          "children": [
+            {
+              "type": "text",
+              "text": "^note"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，行内公式 $x + y$，块公式："
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "$$"
+        },
+        {
+          "type": "soft_break"
+        },
+        {
+          "type": "text",
+          "text": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "soft_break"
+        },
+        {
+          "type": "text",
+          "text": "$$"
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "anchor": "阅读基线",
+      "title": "阅读基线"
+    },
+    {
+      "level": 2,
+      "anchor": "重复标题",
+      "title": "重复标题"
+    },
+    {
+      "level": 2,
+      "anchor": "重复标题-1",
+      "title": "重复标题"
+    },
+    {
+      "level": 3,
+      "anchor": "c-rust",
+      "title": "C++ & Rust"
+    }
+  ]
+}

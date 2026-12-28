@@ -14,7 +14,12 @@ pub struct RenderDocument {
 impl RenderDocument {
     /// 分片返回块区间，供大文档按需渲染。
     pub fn blocks_in_range(&self, start: usize, count: usize) -> Vec<Block> {
-        self.blocks.iter().skip(start).take(count).cloned().collect()
+        self.blocks
+            .iter()
+            .skip(start)
+            .take(count)
+            .cloned()
+            .collect()
     }
 }
 
@@ -48,10 +53,24 @@ pub enum Block {
     BlockQuote {
         blocks: Vec<Block>,
     },
+    Table {
+        alignments: Vec<Alignment>,
+        header: Vec<Vec<Inline>>,
+        rows: Vec<Vec<Vec<Inline>>>,
+    },
     Html {
         html: String,
     },
     Rule,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Alignment {
+    None,
+    Left,
+    Center,
+    Right,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

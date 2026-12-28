@@ -1,9 +1,143 @@
 import Foundation
 
-struct RenderDocument: Decodable {
+final class LazyBlocks: RandomAccessCollection {
+    typealias Index = Int
+    typealias Element = Block
+
+    private let handle: DocumentHandle
+    private let total: Int
+    private var cache: [Int: Block] = [:]
+    private var cacheOrder: [Int] = []
+    private let cacheLimit = 128
+    private let lock = NSLock()
+
+    init(handle: DocumentHandle) {
+        self.handle = handle
+        self.total = Int(handle.blockCount())
+    }
+
+    var startIndex: Int { 0 }
+    var endIndex: Int { total }
+
+    func index(after i: Int) -> Int { i + 1 }
+
+    func index(before i: Int) -> Int { i - 1 }
+
+    subscript(position: Int) -> Block {
+        guard position >= 0, position < total else {
+            return .paragraph(inlines: [])
+        }
+        lock.lock()
+        if let cached = cache[position] {
+            lock.unlock()
+            return cached
+        }
+        lock.unlock()
+        do {
+            let json = try handle.blocksJson(start: UInt32(position), count: 1)
+            if let decoded = try? makeJSONDecoder().decode([Block].self, from: Data(json.utf8)),
+               let block = decoded.first {
+                lock.lock()
+                if cache[position] == nil {
+                    if cacheOrder.count >= cacheLimit {
+                        let evicted = cacheOrder.removeFirst()
+                        cache.removeValue(forKey: evicted)
+                    }
+                    cacheOrder.append(position)
+                }
+                cache[position] = block
+                lock.unlock()
+                return block
+            }
+        } catch {
+            // 文档已切换或句柄失效时返回空块，下一次完整重开文档会重新加载。
+        }
+        return .paragraph(inlines: [])
+    }
+}
+
+/// 目录按页从 Rust 核心读取，避免打开大文档时为数十万标题创建常驻对象。
+final class LazyOutline: RandomAccessCollection {
+    typealias Index = Int
+    typealias Element = OutlineItem
+
+    private let handle: DocumentHandle?
+    private var total: Int
+    private let pageSize = 64
+    private var pages: [Int: [OutlineItem]] = [:]
+    private var pageOrder: [Int] = []
+    private let pageLimit = 8
+    private let lock = NSLock()
+
+    init(handle: DocumentHandle) {
+        self.handle = handle
+        self.total = Int(handle.outlineSectionCount())
+    }
+
+    private init() {
+        self.handle = nil
+        self.total = 0
+    }
+
+    static let empty = LazyOutline()
+
+    var startIndex: Int { 0 }
+    var endIndex: Int { total }
+
+    func index(after i: Int) -> Int { i + 1 }
+    func index(before i: Int) -> Int { i - 1 }
+
+    func reloadCount() {
+        guard let handle else { return }
+        total = Int(handle.outlineSectionCount())
+    }
+
+    subscript(position: Int) -> OutlineItem {
+        let placeholder = OutlineItem(level: 0, anchor: "", title: "")
+        guard let handle, position >= 0, position < total else { return placeholder }
+        let page = position / pageSize
+        lock.lock()
+        if let cached = pages[page], position - page * pageSize < cached.count {
+            let item = cached[position - page * pageSize]
+            lock.unlock()
+            return item
+        }
+        lock.unlock()
+        let start = page * pageSize
+        let count = Swift.min(pageSize, total - start)
+        do {
+            let json = try handle.outlineSectionRangeJson(
+                start: UInt32(start),
+                count: UInt32(count)
+            )
+            let decoded = try makeJSONDecoder().decode([OutlineItem].self, from: Data(json.utf8))
+            lock.lock()
+            if pages[page] == nil {
+                if pageOrder.count >= pageLimit {
+                    pages.removeValue(forKey: pageOrder.removeFirst())
+                }
+                pageOrder.append(page)
+            }
+            pages[page] = decoded
+            lock.unlock()
+            let offset = position - start
+            return offset < decoded.count ? decoded[offset] : placeholder
+        } catch {
+            return placeholder
+        }
+    }
+}
+
+struct RenderDocument {
     let id: String
-    let blocks: [Block]
-    let outline: [OutlineItem]
+    let blocks: LazyBlocks
+    let outline: LazyOutline
+
+    init(id: String, blocks: LazyBlocks, outline: LazyOutline) {
+        self.id = id
+        self.blocks = blocks
+        self.outline = outline
+    }
 }
 
 struct OutlineItem: Decodable, Identifiable {
@@ -25,11 +159,13 @@ enum Block: Decodable {
     case codeBlock(language: String?, code: String)
     case list(ordered: Bool, start: Int?, items: [ListItem])
     case blockQuote(blocks: [Block])
+    case table(alignments: [String], header: [[Inline]], rows: [[[Inline]]])
     case html(html: String)
     case rule
 
     private enum CodingKeys: String, CodingKey {
-        case type, level, anchor, inlines, language, code, ordered, start, items, blocks, html
+        case type, level, anchor, inlines, language, code, ordered, start, items, blocks,
+             alignments, header, rows, html
     }
 
     init(from decoder: Decoder) throws {
@@ -57,6 +193,12 @@ enum Block: Decodable {
             )
         case "block_quote":
             self = .blockQuote(blocks: try container.decode([Block].self, forKey: .blocks))
+        case "table":
+            self = .table(
+                alignments: try container.decode([String].self, forKey: .alignments),
+                header: try container.decode([[Inline]].self, forKey: .header),
+                rows: try container.decode([[[Inline]]].self, forKey: .rows)
+            )
         case "html":
             self = .html(html: try container.decode(String.self, forKey: .html))
         case "rule":

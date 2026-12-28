@@ -1,0 +1,23 @@
+<div class="m-status" aria-hidden="true">
+  <span class="m-time">9:41</span>
+  <span class="m-status-icons">
+    <span class="m-signal"><span></span><span></span><span></span><span></span></span>
+    <svg class="icon" viewBox="0 0 24 24"><use href="icons.svg#ic-tabler-wifi-outline"></use></svg>
+    <span class="m-battery"><span></span></span>
+  </span>
+</div>
+<style>
+  .m-status { position: relative; z-index: 5; flex: none; display: flex; align-items: flex-end; justify-content: space-between; height: 54px; padding: 0 22px 8px; color: var(--reading-ink); }
+  .m-status .m-time { color: var(--reading-ink); font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .m-status .m-status-icons { display: inline-flex; align-items: center; gap: 7px; color: var(--reading-ink); }
+  .m-status .m-status-icons .icon { width: 17px; height: 17px; stroke-width: 2; }
+  .m-status .m-signal { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .m-status .m-signal span { display: block; width: 3px; border-radius: 1px; background: currentColor; }
+  .m-status .m-signal span:nth-child(1) { height: 4px; opacity: .45; }
+  .m-status .m-signal span:nth-child(2) { height: 6px; opacity: .65; }
+  .m-status .m-signal span:nth-child(3) { height: 9px; opacity: .85; }
+  .m-status .m-signal span:nth-child(4) { height: 12px; }
+  .m-status .m-battery { position: relative; display: inline-block; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 3.5px; padding: 1.5px; }
+  .m-status .m-battery::after { content: ""; position: absolute; right: -3.5px; top: 3.5px; width: 2px; height: 5px; border-radius: 0 1px 1px 0; background: currentColor; opacity: .6; }
+  .m-status .m-battery > span { display: block; width: 76%; height: 100%; border-radius: 1.5px; background: currentColor; }
+</style>

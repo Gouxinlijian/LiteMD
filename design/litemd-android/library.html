@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app 390x844">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>书库 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="phone">
+    <c-statusbar></c-statusbar>
+    <c-appbar title="LiteMD">
+      <a class="m-iconbtn" href="settings.html" aria-label="设置">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-appbar>
+
+    <main class="m-scroll m-home">
+      <p class="m-eyebrow">书库 · 4 个文件</p>
+      <h1 class="m-home-title">安静地读。<small>打开一份文档，剩下的交给纸和光。</small></h1>
+
+      <a class="m-resume" href="reader.html">
+        <span class="m-eyebrow">继续阅读</span>
+        <h2 class="m-resume-title">简单阅读，专注当下</h2>
+        <p class="m-resume-sub">设计手记 · 第 01 期</p>
+        <div class="m-resume-progress"><span>已读 <strong>42%</strong></span><span>剩余约 5 分钟</span></div>
+        <div class="m-resume-track"><span style="width: 42%"></span></div>
+        <span class="m-resume-btn">继续阅读 <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-right-outline"></use></svg></span>
+      </a>
+
+      <div class="m-section-head"><h2>最近</h2><span>4 个文件</span></div>
+      <div class="m-list-card">
+        <div class="m-file-row">
+          <span class="m-file-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+          <a class="m-file-main" href="reader.html"><span class="m-file-title">简单阅读，专注当下</span><span class="m-file-meta">设计手记.md · 已读 42%</span></a>
+          <button class="m-pin is-pinned" type="button" aria-label="取消置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-filled"></use></svg></button>
+        </div>
+        <div class="m-file-row">
+          <span class="m-file-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+          <a class="m-file-main" href="reader.html"><span class="m-file-title">Rust 重构笔记</span><span class="m-file-meta">notes/rust-refactor.md · 已读 18%</span></a>
+          <button class="m-pin is-pinned" type="button" aria-label="取消置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-filled"></use></svg></button>
+        </div>
+        <div class="m-file-row">
+          <span class="m-file-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+          <a class="m-file-main" href="reader.html"><span class="m-file-title">Markdown 语法速查</span><span class="m-file-meta">今天 18:32 · 已读 71%</span></a>
+          <button class="m-pin" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button>
+        </div>
+        <div class="m-file-row">
+          <span class="m-file-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+          <a class="m-file-main" href="reader.html"><span class="m-file-title">LiteMD 发布清单</span><span class="m-file-meta">今天 16:05 · 已读 12%</span></a>
+          <button class="m-pin" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button>
+        </div>
+      </div>
+
+      <a class="m-action-row" href="transfer.html">
+        <span class="m-action-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-qrcode-outline"></use></svg></span>
+        <span class="m-action-main"><span class="m-action-title">电脑传书</span><span class="m-action-sub">在电脑浏览器打开链接，拖入 Markdown 文件</span></span>
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-right-outline"></use></svg>
+      </a>
+    </main>
+
+    <div class="m-home-foot">
+      <button class="m-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-folder-outline"></use></svg>
+        打开文件
+      </button>
+    </div>
+  </div>
+</body>
+</html>

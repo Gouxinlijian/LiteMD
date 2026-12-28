@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>设置 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <c-titlebar title="设置 — LiteMD" os="mac">
+      <a class="icon-btn" href="reader.html" aria-label="关闭设置" title="关闭（Esc）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-x-outline"></use></svg>
+      </a>
+    </c-titlebar>
+
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="设置分组">
+        <h2>设置</h2>
+        <a href="settings.html#appearance"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-sun-outline"></use></svg>外观</a>
+        <a class="is-active" href="settings.html#reading"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg>阅读</a>
+        <a href="settings.html#general"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>通用</a>
+        <a href="settings.html#about"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-book-outline"></use></svg>关于</a>
+      </nav>
+
+      <div class="settings-scroll">
+        <div class="settings-main">
+          <h1>设置</h1>
+          <p class="settings-lead">让页面适合你，然后忘掉这些设置。</p>
+
+          <section class="settings-section" id="appearance">
+            <h2>外观</h2>
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-label"><strong>主题</strong><span>浅色、深色，或跟随系统的外观</span></div>
+                <div class="segmented" role="group" aria-label="主题">
+                  <button type="button" class="is-active" data-theme-opt="light">浅色</button>
+                  <button type="button" data-theme-opt="dark">深色</button>
+                  <button type="button">跟随系统</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>界面语言</strong><span>设置、菜单与提示文字</span></div>
+                <div class="segmented" role="group" aria-label="界面语言">
+                  <button type="button" class="is-active">中文</button>
+                  <button type="button">English</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="reading">
+            <h2>阅读</h2>
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-label"><strong>正文字体</strong><span>标题层级不随字体变化</span></div>
+                <div class="font-chips" role="group" aria-label="正文字体">
+                  <button type="button" class="font-chip f-sans">雅黑</button>
+                  <button type="button" class="font-chip f-song is-active">宋体</button>
+                  <button type="button" class="font-chip f-sans">黑体</button>
+                  <button type="button" class="font-chip f-song">楷体</button>
+                  <button type="button" class="font-chip f-mono">等宽</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>字号</strong><span>正文与界面文字同步缩放</span></div>
+                <div class="stepper" aria-label="字号">
+                  <button type="button" aria-label="减小字号">−</button>
+                  <output>16 px</output>
+                  <button type="button" aria-label="增大字号">+</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>行距</strong><span>段内行与行的距离</span></div>
+                <div class="range-wrap">
+                  <input type="range" min="1.4" max="2.2" step="0.1" value="1.9" aria-label="行距">
+                  <output>1.9</output>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>内容宽度</strong><span>正文最大宽度；铺满窗口时跟随侧栏后的可用空间</span></div>
+                <div class="range-wrap">
+                  <input type="range" min="600" max="1200" step="40" value="800" aria-label="内容宽度">
+                  <output>800</output>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>代码高亮</strong><span>关闭后代码块保持等宽与缩进，只显示正文色</span></div>
+                <label class="switch" aria-label="代码高亮">
+                  <input type="checkbox" checked>
+                  <span class="track"></span>
+                  <span class="thumb"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="general">
+            <h2>通用</h2>
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-label"><strong>自动检查更新</strong><span>启动后每天最多检查一次</span></div>
+                <label class="switch" aria-label="自动检查更新">
+                  <input type="checkbox" checked>
+                  <span class="track"></span>
+                  <span class="thumb"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label"><strong>记住窗口位置与大小</strong><span>下次打开时恢复上次的窗口</span></div>
+                <label class="switch" aria-label="记住窗口状态">
+                  <input type="checkbox" checked>
+                  <span class="track"></span>
+                  <span class="thumb"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="about">
+            <h2>关于</h2>
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-label"><strong>LiteMD 0.1.0</strong><span>Rust 内核 · 轻量级 Markdown 阅读器</span></div>
+                <button class="btn-ghost" type="button">检查更新</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="settings-footnote">
+            <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-check-outline"></use></svg>更改会自动保存到本机</span>
+            <span>无账户 · 无云端</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span>首选项</span>
+      <span class="status-right"><span>LiteMD 0.1.0</span><span class="sep"></span><span>macOS</span></span>
+    </footer>
+  </div>
+</body>
+</html>

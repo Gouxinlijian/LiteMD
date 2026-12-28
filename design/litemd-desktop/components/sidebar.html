@@ -1,0 +1,52 @@
+<aside class="ds-sidebar" data-status="{{active | toc}}">
+  <div class="ds-side-head">
+    <div class="ds-side-kicker">正在阅读</div>
+    <div class="ds-side-title">简单阅读，专注当下</div>
+    <div class="ds-side-file">
+      <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg>
+      <span>设计手记.md</span>
+      <span class="ds-dot">·</span>
+      <span>18 KB</span>
+    </div>
+  </div>
+  <nav class="ds-side-tabs" aria-label="文档导航">
+    <a class="ds-tab" data-tab="toc" href="reader.html">目录</a>
+    <a class="ds-tab" data-tab="mark" href="bookmarks.html">书签</a>
+    <a class="ds-tab" data-tab="recent" href="recent.html">最近</a>
+  </nav>
+  <div class="ds-side-body"><slot></slot></div>
+  <div class="ds-side-foot">
+    <div class="ds-side-progress"><span>阅读进度</span><strong>42%</strong></div>
+    <div class="ds-progress"><span style="width: 42%"></span></div>
+    <button class="ds-side-open" type="button">
+      <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-folder-outline"></use></svg>
+      打开文件
+    </button>
+  </div>
+</aside>
+<style>
+  .ds-sidebar { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 1px solid var(--color-line-subtle); background: var(--color-surface-2); }
+  .ds-sidebar .ds-side-head { padding: 20px 18px 14px; }
+  .ds-sidebar .ds-side-kicker { margin-bottom: 7px; color: var(--color-primary-strong); font-size: 11px; font-weight: 600; letter-spacing: .13em; }
+  .ds-sidebar .ds-side-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-family: var(--font-serif); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+  .ds-sidebar .ds-side-file { display: flex; align-items: center; gap: 5px; margin-top: 7px; color: var(--color-muted); font-size: 11px; }
+  .ds-sidebar .ds-side-file .icon { width: 13px; height: 13px; }
+  .ds-sidebar .ds-dot { color: var(--color-muted); }
+  .ds-sidebar .ds-side-tabs { display: flex; align-items: center; gap: 2px; margin: 0 12px; padding: 3px; border-radius: var(--radius-sm); background: color-mix(in oklch, var(--color-surface) 55%, transparent); }
+  .ds-sidebar .ds-tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; border-radius: var(--radius-xs); color: var(--color-muted); font-size: 13px; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .ds-sidebar .ds-tab:hover { color: var(--color-text); }
+  .ds-sidebar .ds-tab:active { transform: scale(.97); }
+  .ds-sidebar[data-status="toc"] .ds-tab[data-tab="toc"],
+  .ds-sidebar[data-status="mark"] .ds-tab[data-tab="mark"],
+  .ds-sidebar[data-status="recent"] .ds-tab[data-tab="recent"] { background: var(--color-surface); color: var(--color-primary-strong); font-weight: 600; box-shadow: var(--shadow-sm); }
+  .ds-sidebar .ds-side-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in oklch, var(--color-muted) 30%, transparent) transparent; }
+  .ds-sidebar .ds-side-foot { flex: none; padding: 12px 16px 14px; border-top: 1px solid var(--color-line-subtle); }
+  .ds-sidebar .ds-side-progress { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; color: var(--color-muted); font-size: 11px; }
+  .ds-sidebar .ds-side-progress strong { color: var(--color-primary-strong); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ds-sidebar .ds-progress { height: 3px; overflow: hidden; border-radius: var(--radius-full); background: color-mix(in oklch, var(--color-line) 75%, transparent); }
+  .ds-sidebar .ds-progress span { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); }
+  .ds-sidebar .ds-side-open { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 32px; margin-top: 13px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: color-mix(in oklch, var(--color-surface) 70%, transparent); color: var(--color-text); font-size: 13px; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+  .ds-sidebar .ds-side-open:hover { background: var(--color-surface); }
+  .ds-sidebar .ds-side-open:active { transform: scale(.985); }
+  .ds-sidebar .ds-side-open .icon { width: 15px; height: 15px; color: var(--color-muted); }
+</style>

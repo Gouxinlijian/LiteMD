@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 720x480">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>LiteMD · macOS 安装窗口</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="dmg-window" aria-label="LiteMD 安装窗口">
+      <div class="dmg-body">
+        <div class="install-row">
+          <div class="icon-item">
+            <img class="app-icon" src="LiteMD-icon.png" alt="LiteMD 应用图标">
+            <span class="item-label">LiteMD</span>
+            <span class="item-sub">Markdown 阅读器</span>
+          </div>
+
+          <div class="drag-arrow" aria-hidden="true">
+            <span class="drag-hint">拖到此处安装</span>
+            <svg class="arrow-line" viewBox="0 0 140 28" fill="none">
+              <path d="M6 14H124" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" opacity=".55"/>
+              <path d="M118 6L131 14L118 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="icon-item">
+            <svg class="folder-icon" viewBox="0 0 134 134" fill="none" aria-label="应用程序文件夹">
+              <defs>
+                <linearGradient id="folderBody" x1="12" y1="20" x2="122" y2="124" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8DB7C5"/>
+                  <stop offset="1" stop-color="#4D7F96"/>
+                </linearGradient>
+              </defs>
+              <path d="M11 29C11 23.477 15.477 19 21 19H49.5C53.5 19 57 21 59.3 24.1L65.5 33H113C118.523 33 123 37.477 123 43V101C123 111.046 114.046 119 104 119H30C19.954 119 11 111.046 11 101V29Z" fill="url(#folderBody)"/>
+              <rect x="27" y="47" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+              <rect x="58" y="47" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+              <rect x="89" y="47" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+              <rect x="27" y="78" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+              <rect x="58" y="78" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+              <rect x="89" y="78" width="25" height="25" rx="5" fill="#F4F8F9" opacity=".92"/>
+            </svg>
+            <span class="item-label">应用程序</span>
+            <span class="item-sub">macOS 13 及以上</span>
+          </div>
+        </div>
+
+        <footer class="dmg-foot">
+          <span class="foot-title">简单阅读，专注当下</span>
+          <span class="foot-meta">版本 0.1.0 · 拖动左侧图标到右侧文件夹</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

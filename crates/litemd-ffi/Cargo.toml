@@ -12,6 +12,15 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dependencies]
 litemd-core.workspace = true
+litemd-contract.workspace = true
+litemd-document.workspace = true
+litemd-layout.workspace = true
+litemd-storage.workspace = true
+litemd-transfer.workspace = true
+litemd-update.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 uniffi.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

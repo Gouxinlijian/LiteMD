@@ -487,6 +487,22 @@ fileprivate final class UniffiHandleMap<T>: @unchecked Sendable {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterUInt16: FfiConverterPrimitive {
+    typealias FfiType = UInt16
+    typealias SwiftType = UInt16
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UInt16 {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterUInt32: FfiConverterPrimitive {
     typealias FfiType = UInt32
     typealias SwiftType = UInt32
@@ -496,6 +512,78 @@ fileprivate struct FfiConverterUInt32: FfiConverterPrimitive {
     }
 
     public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterUInt64: FfiConverterPrimitive {
+    typealias FfiType = UInt64
+    typealias SwiftType = UInt64
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UInt64 {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterFloat: FfiConverterPrimitive {
+    typealias FfiType = Float
+    typealias SwiftType = Float
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Float {
+        return try lift(readFloat(&buf))
+    }
+
+    public static func write(_ value: Float, into buf: inout [UInt8]) {
+        writeFloat(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterDouble: FfiConverterPrimitive {
+    typealias FfiType = Double
+    typealias SwiftType = Double
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Double {
+        return try lift(readDouble(&buf))
+    }
+
+    public static func write(_ value: Double, into buf: inout [UInt8]) {
+        writeDouble(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterBool : FfiConverter {
+    typealias FfiType = Int8
+    typealias SwiftType = Bool
+
+    public static func lift(_ value: Int8) throws -> Bool {
+        return value != 0
+    }
+
+    public static func lower(_ value: Bool) -> Int8 {
+        return value ? 1 : 0
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Bool {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: Bool, into buf: inout [UInt8]) {
         writeInt(&buf, lower(value))
     }
 }
@@ -545,6 +633,1068 @@ fileprivate struct FfiConverterString: FfiConverter {
         writeBytes(&buf, value.utf8)
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterData: FfiConverterRustBuffer {
+    typealias SwiftType = Data
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Data {
+        let len: Int32 = try readInt(&buf)
+        return Data(try readBytes(&buf, count: Int(len)))
+    }
+
+    public static func write(_ value: Data, into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        writeBytes(&buf, value)
+    }
+}
+
+
+
+
+/**
+ * 按需解析文档句柄：打开文件时只建立块索引，平台端按区间取块。
+ */
+public protocol DocumentHandleProtocol: AnyObject, Sendable {
+    
+    func blockCount()  -> UInt32
+    
+    /**
+     * 按标题锚点定位顶层块索引；JSON 数字或 `null`。
+     */
+    func blockForAnchorJson(anchor: String) throws  -> String
+    
+    /**
+     * 热路径二进制块列表：版本化 `LMD2` 消息，避免 JSON 序列化。
+     */
+    func blocksBinary(start: UInt32, count: UInt32) throws  -> Data
+    
+    func blocksJson(start: UInt32, count: UInt32) throws  -> String
+    
+    /**
+     * 渐进式句柄是否已完成后台全量索引；全量句柄恒为 true。
+     */
+    func isFullyIndexed()  -> Bool
+    
+    /**
+     * 基于已映射的文档内容生成元数据，平台端无需保存整篇源码副本。
+     */
+    func metaJson(path: String, modifiedAt: UInt64) throws  -> String
+    
+    /**
+     * 热路径二进制大纲。
+     */
+    func outlineBinary() throws  -> Data
+    
+    func outlineChapterNumber(index: UInt32)  -> UInt32
+    
+    func outlineCount()  -> UInt32
+    
+    func outlineJson() throws  -> String
+    
+    func outlineRangeJson(start: UInt32, count: UInt32) throws  -> String
+    
+    func outlineSectionChapterNumber(index: UInt32)  -> UInt32
+    
+    func outlineSectionCount()  -> UInt32
+    
+    func outlineSectionRangeJson(start: UInt32, count: UInt32) throws  -> String
+    
+    func searchJson(query: String, caseSensitive: Bool) throws  -> String
+    
+    /**
+     * 返回指定块所属的最近标题（JSON 对象或 `null`）。
+     */
+    func sectionForBlockJson(blockIndex: UInt32) throws  -> String
+    
+    func wordCount()  -> UInt32
+    
+}
+/**
+ * 按需解析文档句柄：打开文件时只建立块索引，平台端按区间取块。
+ */
+open class DocumentHandle: DocumentHandleProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_litemd_ffi_fn_clone_documenthandle(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_litemd_ffi_fn_free_documenthandle(handle, $0) }
+    }
+
+    
+
+    
+open func blockCount() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_block_count(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 按标题锚点定位顶层块索引；JSON 数字或 `null`。
+     */
+open func blockForAnchorJson(anchor: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_block_for_anchor_json(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(anchor),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 热路径二进制块列表：版本化 `LMD2` 消息，避免 JSON 序列化。
+     */
+open func blocksBinary(start: UInt32, count: UInt32)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_blocks_binary(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(start),
+        FfiConverterUInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+    
+open func blocksJson(start: UInt32, count: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_blocks_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(start),
+        FfiConverterUInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 渐进式句柄是否已完成后台全量索引；全量句柄恒为 true。
+     */
+open func isFullyIndexed() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_is_fully_indexed(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 基于已映射的文档内容生成元数据，平台端无需保存整篇源码副本。
+     */
+open func metaJson(path: String, modifiedAt: UInt64)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_meta_json(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(path),
+        FfiConverterUInt64.lower(modifiedAt),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 热路径二进制大纲。
+     */
+open func outlineBinary()throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_binary(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineChapterNumber(index: UInt32) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_chapter_number(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineCount() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_count(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineJson()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_json(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineRangeJson(start: UInt32, count: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_range_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(start),
+        FfiConverterUInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineSectionChapterNumber(index: UInt32) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_section_chapter_number(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineSectionCount() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_section_count(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func outlineSectionRangeJson(start: UInt32, count: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_outline_section_range_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(start),
+        FfiConverterUInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+    
+open func searchJson(query: String, caseSensitive: Bool)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_search_json(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(query),
+        FfiConverterBool.lower(caseSensitive),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 返回指定块所属的最近标题（JSON 对象或 `null`）。
+     */
+open func sectionForBlockJson(blockIndex: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_section_for_block_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(blockIndex),uniffiCallStatus
+    )
+})
+}
+    
+open func wordCount() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_documenthandle_word_count(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeDocumentHandle: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = DocumentHandle
+
+    public static func lift(_ handle: UInt64) throws -> DocumentHandle {
+        return DocumentHandle(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: DocumentHandle) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> DocumentHandle {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: DocumentHandle, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeDocumentHandle_lift(_ handle: UInt64) throws -> DocumentHandle {
+    return try FfiConverterTypeDocumentHandle.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeDocumentHandle_lower(_ value: DocumentHandle) -> UInt64 {
+    return FfiConverterTypeDocumentHandle.lower(value)
+}
+
+
+
+
+
+
+/**
+ * 更新下载任务句柄：后台线程完成下载、校验和原子替换，调用方轮询状态。
+ */
+public protocol DownloadHandleProtocol: AnyObject, Sendable {
+    
+    func cancel() 
+    
+    func isDone()  -> Bool
+    
+    func statusJson() throws  -> String
+    
+}
+/**
+ * 更新下载任务句柄：后台线程完成下载、校验和原子替换，调用方轮询状态。
+ */
+open class DownloadHandle: DownloadHandleProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_litemd_ffi_fn_clone_downloadhandle(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_litemd_ffi_fn_free_downloadhandle(handle, $0) }
+    }
+
+    
+
+    
+open func cancel()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_downloadhandle_cancel(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func isDone() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_downloadhandle_is_done(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func statusJson()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_downloadhandle_status_json(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeDownloadHandle: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = DownloadHandle
+
+    public static func lift(_ handle: UInt64) throws -> DownloadHandle {
+        return DownloadHandle(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: DownloadHandle) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> DownloadHandle {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: DownloadHandle, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeDownloadHandle_lift(_ handle: UInt64) throws -> DownloadHandle {
+    return try FfiConverterTypeDownloadHandle.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeDownloadHandle_lower(_ value: DownloadHandle) -> UInt64 {
+    return FfiConverterTypeDownloadHandle.lower(value)
+}
+
+
+
+
+
+
+/**
+ * 布局句柄：平台壳测量可见块高度并回报，Rust 负责前缀和与虚拟窗口计算。
+ */
+public protocol LayoutHandleProtocol: AnyObject, Sendable {
+    
+    func anchorOffset(index: UInt32, viewport: Double, ratio: Float)  -> Double?
+    
+    func blockAtOffset(offset: Double)  -> UInt32?
+    
+    func blockCount()  -> UInt32
+    
+    func blockOffsetJson(index: UInt32) throws  -> String
+    
+    func height(index: UInt32)  -> Double?
+    
+    func resize(blockCount: UInt32) throws 
+    
+    func setHeight(index: UInt32, height: Float) throws 
+    
+    func setHeights(start: UInt32, heights: [Float]) throws 
+    
+    func totalHeight()  -> Double
+    
+    func visibleRangeJson(scrollTop: Double, viewport: Double) throws  -> String
+    
+}
+/**
+ * 布局句柄：平台壳测量可见块高度并回报，Rust 负责前缀和与虚拟窗口计算。
+ */
+open class LayoutHandle: LayoutHandleProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_litemd_ffi_fn_clone_layouthandle(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_litemd_ffi_fn_free_layouthandle(handle, $0) }
+    }
+
+    
+
+    
+open func anchorOffset(index: UInt32, viewport: Double, ratio: Float) -> Double?  {
+    return try!  FfiConverterOptionDouble.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_anchor_offset(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),
+        FfiConverterDouble.lower(viewport),
+        FfiConverterFloat.lower(ratio),uniffiCallStatus
+    )
+})
+}
+    
+open func blockAtOffset(offset: Double) -> UInt32?  {
+    return try!  FfiConverterOptionUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_block_at_offset(
+            self.uniffiCloneHandle(),
+        FfiConverterDouble.lower(offset),uniffiCallStatus
+    )
+})
+}
+    
+open func blockCount() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_block_count(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func blockOffsetJson(index: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_block_offset_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),uniffiCallStatus
+    )
+})
+}
+    
+open func height(index: UInt32) -> Double?  {
+    return try!  FfiConverterOptionDouble.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_height(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),uniffiCallStatus
+    )
+})
+}
+    
+open func resize(blockCount: UInt32)throws   {try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_resize(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(blockCount),uniffiCallStatus
+    )
+}
+}
+    
+open func setHeight(index: UInt32, height: Float)throws   {try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_set_height(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(index),
+        FfiConverterFloat.lower(height),uniffiCallStatus
+    )
+}
+}
+    
+open func setHeights(start: UInt32, heights: [Float])throws   {try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_set_heights(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(start),
+        FfiConverterSequenceFloat.lower(heights),uniffiCallStatus
+    )
+}
+}
+    
+open func totalHeight() -> Double  {
+    return try!  FfiConverterDouble.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_total_height(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func visibleRangeJson(scrollTop: Double, viewport: Double)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_layouthandle_visible_range_json(
+            self.uniffiCloneHandle(),
+        FfiConverterDouble.lower(scrollTop),
+        FfiConverterDouble.lower(viewport),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLayoutHandle: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = LayoutHandle
+
+    public static func lift(_ handle: UInt64) throws -> LayoutHandle {
+        return LayoutHandle(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: LayoutHandle) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LayoutHandle {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: LayoutHandle, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLayoutHandle_lift(_ handle: UInt64) throws -> LayoutHandle {
+    return try FfiConverterTypeLayoutHandle.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLayoutHandle_lower(_ value: LayoutHandle) -> UInt64 {
+    return FfiConverterTypeLayoutHandle.lower(value)
+}
+
+
+
+
+
+
+/**
+ * 增量搜索会话：后台线程逐块搜索，调用方按批次拉取结果，可随时取消。
+ */
+public protocol SearchHandleProtocol: AnyObject, Sendable {
+    
+    func cancel() 
+    
+    func isDone()  -> Bool
+    
+    func nextBatchJson(maxResults: UInt32, timeoutMs: UInt32) throws  -> String
+    
+}
+/**
+ * 增量搜索会话：后台线程逐块搜索，调用方按批次拉取结果，可随时取消。
+ */
+open class SearchHandle: SearchHandleProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_litemd_ffi_fn_clone_searchhandle(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_litemd_ffi_fn_free_searchhandle(handle, $0) }
+    }
+
+    
+
+    
+open func cancel()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_searchhandle_cancel(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func isDone() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_searchhandle_is_done(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func nextBatchJson(maxResults: UInt32, timeoutMs: UInt32)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_searchhandle_next_batch_json(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(maxResults),
+        FfiConverterUInt32.lower(timeoutMs),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSearchHandle: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = SearchHandle
+
+    public static func lift(_ handle: UInt64) throws -> SearchHandle {
+        return SearchHandle(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: SearchHandle) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SearchHandle {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: SearchHandle, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSearchHandle_lift(_ handle: UInt64) throws -> SearchHandle {
+    return try FfiConverterTypeSearchHandle.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSearchHandle_lower(_ value: SearchHandle) -> UInt64 {
+    return FfiConverterTypeSearchHandle.lower(value)
+}
+
+
+
+
+
+
+/**
+ * Android 局域网传书服务（UniFFI 对象）。
+ */
+public protocol TransferServiceProtocol: AnyObject, Sendable {
+    
+    func receivedJson() throws  -> String
+    
+    /**
+     * 在 `0.0.0.0:port` 启动服务，返回供电脑浏览器访问的地址。
+     */
+    func start(inboxDir: String, port: UInt16) throws  -> String
+    
+    func stop() 
+    
+    func url()  -> String?
+    
+}
+/**
+ * Android 局域网传书服务（UniFFI 对象）。
+ */
+open class TransferService: TransferServiceProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_litemd_ffi_fn_clone_transferservice(self.handle, $0) }
+    }
+public convenience init() {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_constructor_transferservice_new(uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_litemd_ffi_fn_free_transferservice(handle, $0) }
+    }
+
+    
+
+    
+open func receivedJson()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_transferservice_received_json(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * 在 `0.0.0.0:port` 启动服务，返回供电脑浏览器访问的地址。
+     */
+open func start(inboxDir: String, port: UInt16)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_transferservice_start(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(inboxDir),
+        FfiConverterUInt16.lower(port),uniffiCallStatus
+    )
+})
+}
+    
+open func stop()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_transferservice_stop(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func url() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_method_transferservice_url(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTransferService: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = TransferService
+
+    public static func lift(_ handle: UInt64) throws -> TransferService {
+        return TransferService(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: TransferService) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TransferService {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: TransferService, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTransferService_lift(_ handle: UInt64) throws -> TransferService {
+    return try FfiConverterTypeTransferService.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTransferService_lower(_ value: TransferService) -> UInt64 {
+    return FfiConverterTypeTransferService.lower(value)
+}
+
+
 
 
 public 
@@ -620,6 +1770,151 @@ public func FfiConverterTypeLiteMdError_lift(_ buf: RustBuffer) throws -> LiteMd
 @Sendable public func FfiConverterTypeLiteMdError_lower(_ value: LiteMdError) -> RustBuffer {
     return FfiConverterTypeLiteMdError.lower(value)
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionUInt32: FfiConverterRustBuffer {
+    typealias SwiftType = UInt32?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt32.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt32.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
+    typealias SwiftType = UInt64?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt64.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt64.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionDouble: FfiConverterRustBuffer {
+    typealias SwiftType = Double?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterDouble.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterDouble.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionBool: FfiConverterRustBuffer {
+    typealias SwiftType = Bool?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterBool.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterBool.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
+    typealias SwiftType = String?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterString.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterString.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceFloat: FfiConverterRustBuffer {
+    typealias SwiftType = [Float]
+
+    public static func write(_ value: [Float], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterFloat.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Float] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Float]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterFloat.read(from: &buf))
+        }
+        return seq
+    }
+}
 public func coreVersion() -> String  {
     return try!  FfiConverterString.lift(try! rustCall() {
         uniffiCallStatus in
@@ -627,22 +1922,212 @@ public func coreVersion() -> String  {
     )
 })
 }
-public func parseMarkdownJson(documentId: String, source: String)throws  -> String  {
-    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+public func documentFromSource(documentId: String, source: String)throws  -> DocumentHandle  {
+    return try  FfiConverterTypeDocumentHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
         uniffiCallStatus in
-    uniffi_litemd_ffi_fn_func_parse_markdown_json(
+    uniffi_litemd_ffi_fn_func_document_from_source(
         FfiConverterString.lower(documentId),
         FfiConverterString.lower(source),uniffiCallStatus
     )
 })
 }
-public func renderBlocksJson(documentJson: String, start: UInt32, count: UInt32)throws  -> String  {
+public func documentFromSourceStreaming(documentId: String, source: String)throws  -> DocumentHandle  {
+    return try  FfiConverterTypeDocumentHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_document_from_source_streaming(
+        FfiConverterString.lower(documentId),
+        FfiConverterString.lower(source),uniffiCallStatus
+    )
+})
+}
+public func documentOpen(documentId: String, path: String)throws  -> DocumentHandle  {
+    return try  FfiConverterTypeDocumentHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_document_open(
+        FfiConverterString.lower(documentId),
+        FfiConverterString.lower(path),uniffiCallStatus
+    )
+})
+}
+/**
+ * 渐进式打开：首屏只建立前缀索引，后台补全整篇。
+ */
+public func documentOpenStreaming(documentId: String, path: String)throws  -> DocumentHandle  {
+    return try  FfiConverterTypeDocumentHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_document_open_streaming(
+        FfiConverterString.lower(documentId),
+        FfiConverterString.lower(path),uniffiCallStatus
+    )
+})
+}
+/**
+ * 启动增量搜索，立即返回可拉取、可取消的会话。
+ */
+public func documentSearchStart(handle: DocumentHandle, query: String, caseSensitive: Bool)throws  -> SearchHandle  {
+    return try  FfiConverterTypeSearchHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_document_search_start(
+        FfiConverterTypeDocumentHandle_lower(handle),
+        FfiConverterString.lower(query),
+        FfiConverterBool.lower(caseSensitive),uniffiCallStatus
+    )
+})
+}
+public func layoutNew(blockCount: UInt32, defaultHeight: Float)throws  -> LayoutHandle  {
+    return try  FfiConverterTypeLayoutHandle_lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_layout_new(
+        FfiConverterUInt32.lower(blockCount),
+        FfiConverterFloat.lower(defaultHeight),uniffiCallStatus
+    )
+})
+}
+public func storageAddBookmarkJson(root: String, bookmarkJson: String)throws  -> String  {
     return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
         uniffiCallStatus in
-    uniffi_litemd_ffi_fn_func_render_blocks_json(
-        FfiConverterString.lower(documentJson),
-        FfiConverterUInt32.lower(start),
-        FfiConverterUInt32.lower(count),uniffiCallStatus
+    uniffi_litemd_ffi_fn_func_storage_add_bookmark_json(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(bookmarkJson),uniffiCallStatus
+    )
+})
+}
+public func storageBookmarksForDocumentJson(root: String, documentId: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_bookmarks_for_document_json(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(documentId),uniffiCallStatus
+    )
+})
+}
+public func storageBookmarksJson(root: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_bookmarks_json(
+        FfiConverterString.lower(root),uniffiCallStatus
+    )
+})
+}
+public func storagePreferencesJson(root: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_preferences_json(
+        FfiConverterString.lower(root),uniffiCallStatus
+    )
+})
+}
+public func storageReadingProgressJson(root: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_reading_progress_json(
+        FfiConverterString.lower(root),uniffiCallStatus
+    )
+})
+}
+public func storageRecentFilesJson(root: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_recent_files_json(
+        FfiConverterString.lower(root),uniffiCallStatus
+    )
+})
+}
+public func storageRecordRecent(root: String, documentId: String, path: String, title: String, now: UInt64)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_record_recent(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(documentId),
+        FfiConverterString.lower(path),
+        FfiConverterString.lower(title),
+        FfiConverterUInt64.lower(now),uniffiCallStatus
+    )
+})
+}
+public func storageRemoveBookmark(root: String, bookmarkId: String)throws  -> Bool  {
+    return try  FfiConverterBool.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_remove_bookmark(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(bookmarkId),uniffiCallStatus
+    )
+})
+}
+public func storageRemoveReadingProgress(root: String, documentId: String)throws  -> Bool  {
+    return try  FfiConverterBool.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_remove_reading_progress(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(documentId),uniffiCallStatus
+    )
+})
+}
+public func storageRemoveRecent(root: String, documentId: String)throws  -> Bool  {
+    return try  FfiConverterBool.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_remove_recent(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(documentId),uniffiCallStatus
+    )
+})
+}
+public func storageSavePreferencesJson(root: String, preferencesJson: String)throws   {try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_save_preferences_json(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(preferencesJson),uniffiCallStatus
+    )
+}
+}
+public func storageSaveReadingProgressJson(root: String, progressListJson: String)throws   {try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_save_reading_progress_json(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(progressListJson),uniffiCallStatus
+    )
+}
+}
+public func storageToggleRecentPin(root: String, documentId: String)throws  -> Bool?  {
+    return try  FfiConverterOptionBool.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_toggle_recent_pin(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(documentId),uniffiCallStatus
+    )
+})
+}
+public func storageUpsertReadingProgressJson(root: String, progressJson: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_storage_upsert_reading_progress_json(
+        FfiConverterString.lower(root),
+        FfiConverterString.lower(progressJson),uniffiCallStatus
+    )
+})
+}
+/**
+ * 启动 Rust 内核下载任务，返回可轮询/取消的句柄。
+ */
+public func updateDownloadStart(url: String, destination: String, expectedSha256: String?, expectedSize: UInt64?, resume: Bool) -> DownloadHandle  {
+    return try!  FfiConverterTypeDownloadHandle_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_update_download_start(
+        FfiConverterString.lower(url),
+        FfiConverterString.lower(destination),
+        FfiConverterOptionString.lower(expectedSha256),
+        FfiConverterOptionUInt64.lower(expectedSize),
+        FfiConverterBool.lower(resume),uniffiCallStatus
+    )
+})
+}
+public func updateInfoJson(releaseJson: String, currentVersion: String, platform: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeLiteMdError_lift) {
+        uniffiCallStatus in
+    uniffi_litemd_ffi_fn_func_update_info_json(
+        FfiConverterString.lower(releaseJson),
+        FfiConverterString.lower(currentVersion),
+        FfiConverterString.lower(platform),uniffiCallStatus
     )
 })
 }
@@ -665,10 +2150,184 @@ private let initializationResult: InitializationResult = {
     if (uniffi_litemd_ffi_checksum_func_core_version() != 26458) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_litemd_ffi_checksum_func_parse_markdown_json() != 43989) {
+    if (uniffi_litemd_ffi_checksum_func_document_from_source() != 62204) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_litemd_ffi_checksum_func_render_blocks_json() != 5815) {
+    if (uniffi_litemd_ffi_checksum_func_document_from_source_streaming() != 23791) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_document_open() != 22536) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_document_open_streaming() != 54354) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_document_search_start() != 44496) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_layout_new() != 57537) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_add_bookmark_json() != 21438) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_bookmarks_for_document_json() != 23766) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_bookmarks_json() != 21337) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_preferences_json() != 35525) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_reading_progress_json() != 10440) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_recent_files_json() != 21793) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_record_recent() != 35436) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_remove_bookmark() != 14124) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_remove_reading_progress() != 37111) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_remove_recent() != 55704) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_save_preferences_json() != 19845) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_save_reading_progress_json() != 11679) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_toggle_recent_pin() != 23147) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_storage_upsert_reading_progress_json() != 53011) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_update_download_start() != 60095) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_func_update_info_json() != 23898) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_block_count() != 29507) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_block_for_anchor_json() != 46897) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_blocks_binary() != 21969) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_blocks_json() != 15779) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_is_fully_indexed() != 21244) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_meta_json() != 63149) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_binary() != 53852) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_chapter_number() != 31097) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_count() != 48816) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_json() != 49158) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_range_json() != 27149) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_chapter_number() != 3023) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_count() != 64364) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_range_json() != 63924) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_search_json() != 34925) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_section_for_block_json() != 35027) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_documenthandle_word_count() != 26007) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_downloadhandle_cancel() != 42666) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_downloadhandle_is_done() != 51298) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_downloadhandle_status_json() != 55356) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_anchor_offset() != 39713) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_block_at_offset() != 61864) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_block_count() != 18456) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_block_offset_json() != 28207) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_height() != 50299) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_resize() != 11948) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_set_height() != 17543) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_set_heights() != 20431) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_total_height() != 37869) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_layouthandle_visible_range_json() != 750) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_searchhandle_cancel() != 56044) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_searchhandle_is_done() != 14918) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_searchhandle_next_batch_json() != 27807) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_transferservice_received_json() != 31048) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_transferservice_start() != 56706) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_transferservice_stop() != 42432) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_method_transferservice_url() != 50741) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_litemd_ffi_checksum_constructor_transferservice_new() != 48947) {
         return InitializationResult.apiChecksumMismatch
     }
 

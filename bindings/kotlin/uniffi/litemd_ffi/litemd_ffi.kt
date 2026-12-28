@@ -30,6 +30,7 @@ import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 
 // This is a helper for safely working with byte buffers returned from the Rust code.
 // A rust-owned buffer is represented by its capacity, its current length, and a
@@ -734,9 +735,125 @@ internal object IntegrityCheckingUniffiLib {
     internal fun ensureInitialized() = Unit
     external fun uniffi_litemd_ffi_checksum_func_core_version(
     ): Int
-    external fun uniffi_litemd_ffi_checksum_func_parse_markdown_json(
+    external fun uniffi_litemd_ffi_checksum_func_document_from_source(
     ): Int
-    external fun uniffi_litemd_ffi_checksum_func_render_blocks_json(
+    external fun uniffi_litemd_ffi_checksum_func_document_from_source_streaming(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_document_open(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_document_open_streaming(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_document_search_start(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_layout_new(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_add_bookmark_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_bookmarks_for_document_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_bookmarks_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_preferences_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_reading_progress_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_recent_files_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_record_recent(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_remove_bookmark(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_remove_reading_progress(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_remove_recent(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_save_preferences_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_save_reading_progress_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_toggle_recent_pin(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_storage_upsert_reading_progress_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_update_download_start(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_func_update_info_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_block_count(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_block_for_anchor_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_blocks_binary(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_blocks_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_is_fully_indexed(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_meta_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_binary(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_chapter_number(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_count(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_range_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_chapter_number(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_count(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_range_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_search_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_section_for_block_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_documenthandle_word_count(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_downloadhandle_cancel(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_downloadhandle_is_done(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_downloadhandle_status_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_anchor_offset(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_block_at_offset(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_block_count(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_block_offset_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_height(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_resize(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_set_height(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_set_heights(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_total_height(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_layouthandle_visible_range_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_searchhandle_cancel(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_searchhandle_is_done(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_searchhandle_next_batch_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_transferservice_received_json(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_transferservice_start(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_transferservice_stop(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_method_transferservice_url(
+    ): Int
+    external fun uniffi_litemd_ffi_checksum_constructor_transferservice_new(
     ): Int
     external fun ffi_litemd_ffi_uniffi_contract_version(
     ): Int
@@ -746,6 +863,11 @@ internal object IntegrityCheckingUniffiLib {
 
 internal object UniffiLib {
     
+    // The Cleaner for the whole library
+    internal val CLEANER: UniffiCleaner by lazy {
+        UniffiCleaner.create()
+    }
+    
 
     init {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "litemd_ffi"))
@@ -754,11 +876,147 @@ internal object UniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_litemd_ffi_fn_clone_documenthandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_free_documenthandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_block_count(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_block_for_anchor_json(`ptr`: Long,`anchor`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_blocks_binary(`ptr`: Long,`start`: Int,`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_blocks_json(`ptr`: Long,`start`: Int,`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_is_fully_indexed(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_meta_json(`ptr`: Long,`path`: RustBuffer.ByValue,`modifiedAt`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_binary(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_chapter_number(`ptr`: Long,`index`: Int,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_count(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_json(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_range_json(`ptr`: Long,`start`: Int,`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_section_chapter_number(`ptr`: Long,`index`: Int,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_section_count(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_outline_section_range_json(`ptr`: Long,`start`: Int,`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_search_json(`ptr`: Long,`query`: RustBuffer.ByValue,`caseSensitive`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_section_for_block_json(`ptr`: Long,`blockIndex`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_documenthandle_word_count(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_clone_downloadhandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_free_downloadhandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_downloadhandle_cancel(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_downloadhandle_is_done(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_method_downloadhandle_status_json(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_clone_layouthandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_free_layouthandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_anchor_offset(`ptr`: Long,`index`: Int,`viewport`: Double,`ratio`: Float,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_block_at_offset(`ptr`: Long,`offset`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_block_count(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Int
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_block_offset_json(`ptr`: Long,`index`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_height(`ptr`: Long,`index`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_resize(`ptr`: Long,`blockCount`: Int,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_set_height(`ptr`: Long,`index`: Int,`height`: Float,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_set_heights(`ptr`: Long,`start`: Int,`heights`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_total_height(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Double
+    external fun uniffi_litemd_ffi_fn_method_layouthandle_visible_range_json(`ptr`: Long,`scrollTop`: Double,`viewport`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_clone_searchhandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_free_searchhandle(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_searchhandle_cancel(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_searchhandle_is_done(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_method_searchhandle_next_batch_json(`ptr`: Long,`maxResults`: Int,`timeoutMs`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_clone_transferservice(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_free_transferservice(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_constructor_transferservice_new(uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_method_transferservice_received_json(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_transferservice_start(`ptr`: Long,`inboxDir`: RustBuffer.ByValue,`port`: Short,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_method_transferservice_stop(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_method_transferservice_url(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
     external fun uniffi_litemd_ffi_fn_func_core_version(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
-    external fun uniffi_litemd_ffi_fn_func_parse_markdown_json(`documentId`: RustBuffer.ByValue,`source`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    external fun uniffi_litemd_ffi_fn_func_document_from_source(`documentId`: RustBuffer.ByValue,`source`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_document_from_source_streaming(`documentId`: RustBuffer.ByValue,`source`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_document_open(`documentId`: RustBuffer.ByValue,`path`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_document_open_streaming(`documentId`: RustBuffer.ByValue,`path`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_document_search_start(`handle`: Long,`query`: RustBuffer.ByValue,`caseSensitive`: Byte,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_layout_new(`blockCount`: Int,`defaultHeight`: Float,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_storage_add_bookmark_json(`root`: RustBuffer.ByValue,`bookmarkJson`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
-    external fun uniffi_litemd_ffi_fn_func_render_blocks_json(`documentJson`: RustBuffer.ByValue,`start`: Int,`count`: Int,uniffi_out_err: Pointer, 
+    external fun uniffi_litemd_ffi_fn_func_storage_bookmarks_for_document_json(`root`: RustBuffer.ByValue,`documentId`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_bookmarks_json(`root`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_preferences_json(`root`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_reading_progress_json(`root`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_recent_files_json(`root`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_record_recent(`root`: RustBuffer.ByValue,`documentId`: RustBuffer.ByValue,`path`: RustBuffer.ByValue,`title`: RustBuffer.ByValue,`now`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_remove_bookmark(`root`: RustBuffer.ByValue,`bookmarkId`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_func_storage_remove_reading_progress(`root`: RustBuffer.ByValue,`documentId`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_func_storage_remove_recent(`root`: RustBuffer.ByValue,`documentId`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Byte
+    external fun uniffi_litemd_ffi_fn_func_storage_save_preferences_json(`root`: RustBuffer.ByValue,`preferencesJson`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_func_storage_save_reading_progress_json(`root`: RustBuffer.ByValue,`progressListJson`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_litemd_ffi_fn_func_storage_toggle_recent_pin(`root`: RustBuffer.ByValue,`documentId`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_storage_upsert_reading_progress_json(`root`: RustBuffer.ByValue,`progressJson`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_litemd_ffi_fn_func_update_download_start(`url`: RustBuffer.ByValue,`destination`: RustBuffer.ByValue,`expectedSha256`: RustBuffer.ByValue,`expectedSize`: RustBuffer.ByValue,`resume`: Byte,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_litemd_ffi_fn_func_update_info_json(`releaseJson`: RustBuffer.ByValue,`currentVersion`: RustBuffer.ByValue,`platform`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun ffi_litemd_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
@@ -882,10 +1140,184 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_litemd_ffi_checksum_func_core_version() and 0xFFFF) != 26458) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_litemd_ffi_checksum_func_parse_markdown_json() and 0xFFFF) != 43989) {
+    if ((lib.uniffi_litemd_ffi_checksum_func_document_from_source() and 0xFFFF) != 62204) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_litemd_ffi_checksum_func_render_blocks_json() and 0xFFFF) != 5815) {
+    if ((lib.uniffi_litemd_ffi_checksum_func_document_from_source_streaming() and 0xFFFF) != 23791) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_document_open() and 0xFFFF) != 22536) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_document_open_streaming() and 0xFFFF) != 54354) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_document_search_start() and 0xFFFF) != 44496) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_layout_new() and 0xFFFF) != 57537) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_add_bookmark_json() and 0xFFFF) != 21438) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_bookmarks_for_document_json() and 0xFFFF) != 23766) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_bookmarks_json() and 0xFFFF) != 21337) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_preferences_json() and 0xFFFF) != 35525) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_reading_progress_json() and 0xFFFF) != 10440) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_recent_files_json() and 0xFFFF) != 21793) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_record_recent() and 0xFFFF) != 35436) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_remove_bookmark() and 0xFFFF) != 14124) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_remove_reading_progress() and 0xFFFF) != 37111) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_remove_recent() and 0xFFFF) != 55704) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_save_preferences_json() and 0xFFFF) != 19845) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_save_reading_progress_json() and 0xFFFF) != 11679) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_toggle_recent_pin() and 0xFFFF) != 23147) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_storage_upsert_reading_progress_json() and 0xFFFF) != 53011) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_update_download_start() and 0xFFFF) != 60095) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_func_update_info_json() and 0xFFFF) != 23898) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_block_count() and 0xFFFF) != 29507) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_block_for_anchor_json() and 0xFFFF) != 46897) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_blocks_binary() and 0xFFFF) != 21969) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_blocks_json() and 0xFFFF) != 15779) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_is_fully_indexed() and 0xFFFF) != 21244) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_meta_json() and 0xFFFF) != 63149) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_binary() and 0xFFFF) != 53852) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_chapter_number() and 0xFFFF) != 31097) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_count() and 0xFFFF) != 48816) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_json() and 0xFFFF) != 49158) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_range_json() and 0xFFFF) != 27149) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_chapter_number() and 0xFFFF) != 3023) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_count() and 0xFFFF) != 64364) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_outline_section_range_json() and 0xFFFF) != 63924) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_search_json() and 0xFFFF) != 34925) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_section_for_block_json() and 0xFFFF) != 35027) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_documenthandle_word_count() and 0xFFFF) != 26007) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_downloadhandle_cancel() and 0xFFFF) != 42666) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_downloadhandle_is_done() and 0xFFFF) != 51298) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_downloadhandle_status_json() and 0xFFFF) != 55356) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_anchor_offset() and 0xFFFF) != 39713) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_block_at_offset() and 0xFFFF) != 61864) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_block_count() and 0xFFFF) != 18456) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_block_offset_json() and 0xFFFF) != 28207) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_height() and 0xFFFF) != 50299) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_resize() and 0xFFFF) != 11948) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_set_height() and 0xFFFF) != 17543) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_set_heights() and 0xFFFF) != 20431) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_total_height() and 0xFFFF) != 37869) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_layouthandle_visible_range_json() and 0xFFFF) != 750) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_searchhandle_cancel() and 0xFFFF) != 56044) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_searchhandle_is_done() and 0xFFFF) != 14918) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_searchhandle_next_batch_json() and 0xFFFF) != 27807) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_transferservice_received_json() and 0xFFFF) != 31048) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_transferservice_start() and 0xFFFF) != 56706) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_transferservice_stop() and 0xFFFF) != 42432) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_method_transferservice_url() and 0xFFFF) != 50741) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_litemd_ffi_checksum_constructor_transferservice_new() and 0xFFFF) != 48947) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -980,6 +1412,97 @@ object UniffiWithHandle
  * @suppress
  * */
 object NoHandle
+/**
+ * The cleaner interface for Object finalization code to run.
+ * This is the entry point to any implementation that we're using.
+ *
+ * The cleaner registers objects and returns cleanables, so now we are
+ * defining a `UniffiCleaner` with a `UniffiClenaer.Cleanable` to abstract the
+ * different implmentations available at compile time.
+ *
+ * @suppress
+ */
+interface UniffiCleaner {
+    interface Cleanable {
+        fun clean()
+    }
+
+    fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable
+
+    companion object
+}
+
+// The fallback Jna cleaner, which is available for both Android, and the JVM.
+private class UniffiJnaCleaner : UniffiCleaner {
+    private val cleaner = com.sun.jna.internal.Cleaner.getCleaner()
+
+    override fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable =
+        UniffiJnaCleanable(cleaner.register(value, cleanUpTask))
+}
+
+private class UniffiJnaCleanable(
+    private val cleanable: com.sun.jna.internal.Cleaner.Cleanable,
+) : UniffiCleaner.Cleanable {
+    override fun clean() = cleanable.clean()
+}
+
+
+// We decide at uniffi binding generation time whether we were
+// using Android or not.
+// There are further runtime checks to chose the correct implementation
+// of the cleaner.
+private fun UniffiCleaner.Companion.create(): UniffiCleaner =
+    try {
+        // For safety's sake: if the library hasn't been run in android_cleaner = true
+        // mode, but is being run on Android, then we still need to think about
+        // Android API versions.
+        // So we check if java.lang.ref.Cleaner is there, and use that…
+        java.lang.Class.forName("java.lang.ref.Cleaner")
+        JavaLangRefCleaner()
+    } catch (e: ClassNotFoundException) {
+        // … otherwise, fallback to the JNA cleaner.
+        UniffiJnaCleaner()
+    }
+
+private class JavaLangRefCleaner : UniffiCleaner {
+    val cleaner = java.lang.ref.Cleaner.create()
+
+    override fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable =
+        JavaLangRefCleanable(cleaner.register(value, cleanUpTask))
+}
+
+private class JavaLangRefCleanable(
+    val cleanable: java.lang.ref.Cleaner.Cleanable
+) : UniffiCleaner.Cleanable {
+    override fun clean() = cleanable.clean()
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterUShort: FfiConverter<UShort, Short> {
+    override fun lift(value: Short): UShort {
+        return value.toUShort()
+    }
+
+    fun lift(value: Int): UShort {
+        return value.toUShort()
+    }
+
+    override fun read(buf: ByteBuffer): UShort {
+        return lift(buf.getShort())
+    }
+
+    override fun lower(value: UShort): Short {
+        return value.toShort()
+    }
+
+    override fun allocationSize(value: UShort) = 2UL
+
+    override fun write(value: UShort, buf: ByteBuffer) {
+        buf.putShort(value.toShort())
+    }
+}
 
 /**
  * @suppress
@@ -1001,6 +1524,98 @@ public object FfiConverterUInt: FfiConverter<UInt, Int> {
 
     override fun write(value: UInt, buf: ByteBuffer) {
         buf.putInt(value.toInt())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterULong: FfiConverter<ULong, Long> {
+    override fun lift(value: Long): ULong {
+        return value.toULong()
+    }
+
+    override fun read(buf: ByteBuffer): ULong {
+        return lift(buf.getLong())
+    }
+
+    override fun lower(value: ULong): Long {
+        return value.toLong()
+    }
+
+    override fun allocationSize(value: ULong) = 8UL
+
+    override fun write(value: ULong, buf: ByteBuffer) {
+        buf.putLong(value.toLong())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterFloat: FfiConverter<Float, Float> {
+    override fun lift(value: Float): Float {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Float {
+        return buf.getFloat()
+    }
+
+    override fun lower(value: Float): Float {
+        return value
+    }
+
+    override fun allocationSize(value: Float) = 4UL
+
+    override fun write(value: Float, buf: ByteBuffer) {
+        buf.putFloat(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterDouble: FfiConverter<Double, Double> {
+    override fun lift(value: Double): Double {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Double {
+        return buf.getDouble()
+    }
+
+    override fun lower(value: Double): Double {
+        return value
+    }
+
+    override fun allocationSize(value: Double) = 8UL
+
+    override fun write(value: Double, buf: ByteBuffer) {
+        buf.putDouble(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterBoolean: FfiConverter<Boolean, Byte> {
+    override fun lift(value: Byte): Boolean {
+        return value.toInt() != 0
+    }
+
+    override fun read(buf: ByteBuffer): Boolean {
+        return lift(buf.get())
+    }
+
+    override fun lower(value: Boolean): Byte {
+        return if (value) 1.toByte() else 0.toByte()
+    }
+
+    override fun allocationSize(value: Boolean) = 1UL
+
+    override fun write(value: Boolean, buf: ByteBuffer) {
+        buf.put(lower(value))
     }
 }
 
@@ -1061,6 +1676,1931 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
     }
 }
 
+/**
+ * @suppress
+ */
+public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
+    override fun read(buf: ByteBuffer): ByteArray {
+        val len = buf.getInt()
+        val byteArr = ByteArray(len)
+        buf.get(byteArr)
+        return byteArr
+    }
+    override fun allocationSize(value: ByteArray): ULong {
+        return 4UL + value.size.toULong()
+    }
+    override fun write(value: ByteArray, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        buf.put(value)
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * 按需解析文档句柄：打开文件时只建立块索引，平台端按区间取块。
+ */
+public interface DocumentHandleInterface {
+    
+    fun `blockCount`(): kotlin.UInt
+    
+    /**
+     * 按标题锚点定位顶层块索引；JSON 数字或 `null`。
+     */
+    fun `blockForAnchorJson`(`anchor`: kotlin.String): kotlin.String
+    
+    /**
+     * 热路径二进制块列表：版本化 `LMD2` 消息，避免 JSON 序列化。
+     */
+    fun `blocksBinary`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.ByteArray
+    
+    fun `blocksJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String
+    
+    /**
+     * 渐进式句柄是否已完成后台全量索引；全量句柄恒为 true。
+     */
+    fun `isFullyIndexed`(): kotlin.Boolean
+    
+    /**
+     * 基于已映射的文档内容生成元数据，平台端无需保存整篇源码副本。
+     */
+    fun `metaJson`(`path`: kotlin.String, `modifiedAt`: kotlin.ULong): kotlin.String
+    
+    /**
+     * 热路径二进制大纲。
+     */
+    fun `outlineBinary`(): kotlin.ByteArray
+    
+    fun `outlineChapterNumber`(`index`: kotlin.UInt): kotlin.UInt
+    
+    fun `outlineCount`(): kotlin.UInt
+    
+    fun `outlineJson`(): kotlin.String
+    
+    fun `outlineRangeJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String
+    
+    fun `outlineSectionChapterNumber`(`index`: kotlin.UInt): kotlin.UInt
+    
+    fun `outlineSectionCount`(): kotlin.UInt
+    
+    fun `outlineSectionRangeJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String
+    
+    fun `searchJson`(`query`: kotlin.String, `caseSensitive`: kotlin.Boolean): kotlin.String
+    
+    /**
+     * 返回指定块所属的最近标题（JSON 对象或 `null`）。
+     */
+    fun `sectionForBlockJson`(`blockIndex`: kotlin.UInt): kotlin.String
+    
+    fun `wordCount`(): kotlin.UInt
+    
+    companion object
+}
+
+/**
+ * 按需解析文档句柄：打开文件时只建立块索引，平台端按区间取块。
+ */
+open class DocumentHandle: Disposable, AutoCloseable, DocumentHandleInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_litemd_ffi_fn_free_documenthandle(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_litemd_ffi_fn_clone_documenthandle(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `blockCount`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_block_count(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 按标题锚点定位顶层块索引；JSON 数字或 `null`。
+     */
+    @Throws(LiteMdException::class)override fun `blockForAnchorJson`(`anchor`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_block_for_anchor_json(
+        it,
+        
+        FfiConverterString.lower(`anchor`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 热路径二进制块列表：版本化 `LMD2` 消息，避免 JSON 序列化。
+     */
+    @Throws(LiteMdException::class)override fun `blocksBinary`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_blocks_binary(
+        it,
+        
+        FfiConverterUInt.lower(`start`),
+        FfiConverterUInt.lower(`count`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `blocksJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_blocks_json(
+        it,
+        
+        FfiConverterUInt.lower(`start`),
+        FfiConverterUInt.lower(`count`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 渐进式句柄是否已完成后台全量索引；全量句柄恒为 true。
+     */override fun `isFullyIndexed`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_is_fully_indexed(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 基于已映射的文档内容生成元数据，平台端无需保存整篇源码副本。
+     */
+    @Throws(LiteMdException::class)override fun `metaJson`(`path`: kotlin.String, `modifiedAt`: kotlin.ULong): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_meta_json(
+        it,
+        
+        FfiConverterString.lower(`path`),
+        FfiConverterULong.lower(`modifiedAt`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 热路径二进制大纲。
+     */
+    @Throws(LiteMdException::class)override fun `outlineBinary`(): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_binary(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    override fun `outlineChapterNumber`(`index`: kotlin.UInt): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_chapter_number(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `outlineCount`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_count(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `outlineJson`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_json(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `outlineRangeJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_range_json(
+        it,
+        
+        FfiConverterUInt.lower(`start`),
+        FfiConverterUInt.lower(`count`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `outlineSectionChapterNumber`(`index`: kotlin.UInt): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_section_chapter_number(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `outlineSectionCount`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_section_count(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `outlineSectionRangeJson`(`start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_outline_section_range_json(
+        it,
+        
+        FfiConverterUInt.lower(`start`),
+        FfiConverterUInt.lower(`count`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `searchJson`(`query`: kotlin.String, `caseSensitive`: kotlin.Boolean): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_search_json(
+        it,
+        
+        FfiConverterString.lower(`query`),
+        FfiConverterBoolean.lower(`caseSensitive`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 返回指定块所属的最近标题（JSON 对象或 `null`）。
+     */
+    @Throws(LiteMdException::class)override fun `sectionForBlockJson`(`blockIndex`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_section_for_block_json(
+        it,
+        
+        FfiConverterUInt.lower(`blockIndex`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `wordCount`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_documenthandle_word_count(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeDocumentHandle: FfiConverter<DocumentHandle, Long> {
+    override fun lower(value: DocumentHandle): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): DocumentHandle {
+        return DocumentHandle(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): DocumentHandle {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: DocumentHandle) = 8UL
+
+    override fun write(value: DocumentHandle, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * 更新下载任务句柄：后台线程完成下载、校验和原子替换，调用方轮询状态。
+ */
+public interface DownloadHandleInterface {
+    
+    fun `cancel`()
+    
+    fun `isDone`(): kotlin.Boolean
+    
+    fun `statusJson`(): kotlin.String
+    
+    companion object
+}
+
+/**
+ * 更新下载任务句柄：后台线程完成下载、校验和原子替换，调用方轮询状态。
+ */
+open class DownloadHandle: Disposable, AutoCloseable, DownloadHandleInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_litemd_ffi_fn_free_downloadhandle(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_litemd_ffi_fn_clone_downloadhandle(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `cancel`()
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_downloadhandle_cancel(
+        it,
+        _status)
+}
+    }
+    
+    
+
+    override fun `isDone`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_downloadhandle_is_done(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `statusJson`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_downloadhandle_status_json(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeDownloadHandle: FfiConverter<DownloadHandle, Long> {
+    override fun lower(value: DownloadHandle): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): DownloadHandle {
+        return DownloadHandle(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): DownloadHandle {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: DownloadHandle) = 8UL
+
+    override fun write(value: DownloadHandle, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * 布局句柄：平台壳测量可见块高度并回报，Rust 负责前缀和与虚拟窗口计算。
+ */
+public interface LayoutHandleInterface {
+    
+    fun `anchorOffset`(`index`: kotlin.UInt, `viewport`: kotlin.Double, `ratio`: kotlin.Float): kotlin.Double?
+    
+    fun `blockAtOffset`(`offset`: kotlin.Double): kotlin.UInt?
+    
+    fun `blockCount`(): kotlin.UInt
+    
+    fun `blockOffsetJson`(`index`: kotlin.UInt): kotlin.String
+    
+    fun `height`(`index`: kotlin.UInt): kotlin.Double?
+    
+    fun `resize`(`blockCount`: kotlin.UInt)
+    
+    fun `setHeight`(`index`: kotlin.UInt, `height`: kotlin.Float)
+    
+    fun `setHeights`(`start`: kotlin.UInt, `heights`: List<kotlin.Float>)
+    
+    fun `totalHeight`(): kotlin.Double
+    
+    fun `visibleRangeJson`(`scrollTop`: kotlin.Double, `viewport`: kotlin.Double): kotlin.String
+    
+    companion object
+}
+
+/**
+ * 布局句柄：平台壳测量可见块高度并回报，Rust 负责前缀和与虚拟窗口计算。
+ */
+open class LayoutHandle: Disposable, AutoCloseable, LayoutHandleInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_litemd_ffi_fn_free_layouthandle(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_litemd_ffi_fn_clone_layouthandle(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `anchorOffset`(`index`: kotlin.UInt, `viewport`: kotlin.Double, `ratio`: kotlin.Float): kotlin.Double? {
+            return FfiConverterOptionalDouble.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_anchor_offset(
+        it,
+        
+        FfiConverterUInt.lower(`index`),
+        FfiConverterDouble.lower(`viewport`),
+        FfiConverterFloat.lower(`ratio`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `blockAtOffset`(`offset`: kotlin.Double): kotlin.UInt? {
+            return FfiConverterOptionalUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_block_at_offset(
+        it,
+        
+        FfiConverterDouble.lower(`offset`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `blockCount`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_block_count(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `blockOffsetJson`(`index`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_block_offset_json(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `height`(`index`: kotlin.UInt): kotlin.Double? {
+            return FfiConverterOptionalDouble.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_height(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `resize`(`blockCount`: kotlin.UInt)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_resize(
+        it,
+        
+        FfiConverterUInt.lower(`blockCount`),_status)
+}
+    }
+    
+    
+
+    
+    @Throws(LiteMdException::class)override fun `setHeight`(`index`: kotlin.UInt, `height`: kotlin.Float)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_set_height(
+        it,
+        
+        FfiConverterUInt.lower(`index`),
+        FfiConverterFloat.lower(`height`),_status)
+}
+    }
+    
+    
+
+    
+    @Throws(LiteMdException::class)override fun `setHeights`(`start`: kotlin.UInt, `heights`: List<kotlin.Float>)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_set_heights(
+        it,
+        
+        FfiConverterUInt.lower(`start`),
+        FfiConverterSequenceFloat.lower(`heights`),_status)
+}
+    }
+    
+    
+
+    override fun `totalHeight`(): kotlin.Double {
+            return FfiConverterDouble.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_total_height(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `visibleRangeJson`(`scrollTop`: kotlin.Double, `viewport`: kotlin.Double): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_layouthandle_visible_range_json(
+        it,
+        
+        FfiConverterDouble.lower(`scrollTop`),
+        FfiConverterDouble.lower(`viewport`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeLayoutHandle: FfiConverter<LayoutHandle, Long> {
+    override fun lower(value: LayoutHandle): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): LayoutHandle {
+        return LayoutHandle(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): LayoutHandle {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: LayoutHandle) = 8UL
+
+    override fun write(value: LayoutHandle, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * 增量搜索会话：后台线程逐块搜索，调用方按批次拉取结果，可随时取消。
+ */
+public interface SearchHandleInterface {
+    
+    fun `cancel`()
+    
+    fun `isDone`(): kotlin.Boolean
+    
+    fun `nextBatchJson`(`maxResults`: kotlin.UInt, `timeoutMs`: kotlin.UInt): kotlin.String
+    
+    companion object
+}
+
+/**
+ * 增量搜索会话：后台线程逐块搜索，调用方按批次拉取结果，可随时取消。
+ */
+open class SearchHandle: Disposable, AutoCloseable, SearchHandleInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_litemd_ffi_fn_free_searchhandle(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_litemd_ffi_fn_clone_searchhandle(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `cancel`()
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_searchhandle_cancel(
+        it,
+        _status)
+}
+    }
+    
+    
+
+    override fun `isDone`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_searchhandle_is_done(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(LiteMdException::class)override fun `nextBatchJson`(`maxResults`: kotlin.UInt, `timeoutMs`: kotlin.UInt): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_searchhandle_next_batch_json(
+        it,
+        
+        FfiConverterUInt.lower(`maxResults`),
+        FfiConverterUInt.lower(`timeoutMs`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSearchHandle: FfiConverter<SearchHandle, Long> {
+    override fun lower(value: SearchHandle): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): SearchHandle {
+        return SearchHandle(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): SearchHandle {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: SearchHandle) = 8UL
+
+    override fun write(value: SearchHandle, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * Android 局域网传书服务（UniFFI 对象）。
+ */
+public interface TransferServiceInterface {
+    
+    fun `receivedJson`(): kotlin.String
+    
+    /**
+     * 在 `0.0.0.0:port` 启动服务，返回供电脑浏览器访问的地址。
+     */
+    fun `start`(`inboxDir`: kotlin.String, `port`: kotlin.UShort): kotlin.String
+    
+    fun `stop`()
+    
+    fun `url`(): kotlin.String?
+    
+    companion object
+}
+
+/**
+ * Android 局域网传书服务（UniFFI 对象）。
+ */
+open class TransferService: Disposable, AutoCloseable, TransferServiceInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    constructor() :
+        this(UniffiWithHandle, 
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_constructor_transferservice_new(
+    
+        _status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_litemd_ffi_fn_free_transferservice(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_litemd_ffi_fn_clone_transferservice(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    
+    @Throws(LiteMdException::class)override fun `receivedJson`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_transferservice_received_json(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * 在 `0.0.0.0:port` 启动服务，返回供电脑浏览器访问的地址。
+     */
+    @Throws(LiteMdException::class)override fun `start`(`inboxDir`: kotlin.String, `port`: kotlin.UShort): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_transferservice_start(
+        it,
+        
+        FfiConverterString.lower(`inboxDir`),
+        FfiConverterUShort.lower(`port`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `stop`()
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_transferservice_stop(
+        it,
+        _status)
+}
+    }
+    
+    
+
+    override fun `url`(): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_method_transferservice_url(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTransferService: FfiConverter<TransferService, Long> {
+    override fun lower(value: TransferService): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): TransferService {
+        return TransferService(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): TransferService {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: TransferService) = 8UL
+
+    override fun write(value: TransferService, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
 
 
 
@@ -1101,6 +3641,194 @@ public object FfiConverterTypeLiteMdError : FfiConverterRustBuffer<LiteMdExcepti
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
     }
 
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalUInt: FfiConverterRustBuffer<kotlin.UInt?> {
+    override fun read(buf: ByteBuffer): kotlin.UInt? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterUInt.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.UInt?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterUInt.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.UInt?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterUInt.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
+    override fun read(buf: ByteBuffer): kotlin.ULong? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterULong.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.ULong?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterULong.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.ULong?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterULong.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalDouble: FfiConverterRustBuffer<kotlin.Double?> {
+    override fun read(buf: ByteBuffer): kotlin.Double? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterDouble.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.Double?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterDouble.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.Double?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterDouble.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalBoolean: FfiConverterRustBuffer<kotlin.Boolean?> {
+    override fun read(buf: ByteBuffer): kotlin.Boolean? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterBoolean.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.Boolean?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterBoolean.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.Boolean?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterBoolean.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?> {
+    override fun read(buf: ByteBuffer): kotlin.String? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterString.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.String?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterString.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.String?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterString.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceFloat: FfiConverterRustBuffer<List<kotlin.Float>> {
+    override fun read(buf: ByteBuffer): List<kotlin.Float> {
+        val len = buf.getInt()
+        return List<kotlin.Float>(len) {
+            FfiConverterFloat.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.Float>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterFloat.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.Float>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterFloat.write(it, buf)
+        }
+    }
 } fun `coreVersion`(): kotlin.String {
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
@@ -1112,10 +3840,10 @@ public object FfiConverterTypeLiteMdError : FfiConverterRustBuffer<LiteMdExcepti
     }
     
 
-    @Throws(LiteMdException::class) fun `parseMarkdownJson`(`documentId`: kotlin.String, `source`: kotlin.String): kotlin.String {
-            return FfiConverterString.lift(
+    @Throws(LiteMdException::class) fun `documentFromSource`(`documentId`: kotlin.String, `source`: kotlin.String): DocumentHandle {
+            return FfiConverterTypeDocumentHandle.lift(
     uniffiRustCallWithError(LiteMdException) { _status ->
-    UniffiLib.uniffi_litemd_ffi_fn_func_parse_markdown_json(
+    UniffiLib.uniffi_litemd_ffi_fn_func_document_from_source(
     
         
         FfiConverterString.lower(`documentId`),
@@ -1125,15 +3853,284 @@ public object FfiConverterTypeLiteMdError : FfiConverterRustBuffer<LiteMdExcepti
     }
     
 
-    @Throws(LiteMdException::class) fun `renderBlocksJson`(`documentJson`: kotlin.String, `start`: kotlin.UInt, `count`: kotlin.UInt): kotlin.String {
-            return FfiConverterString.lift(
+    @Throws(LiteMdException::class) fun `documentFromSourceStreaming`(`documentId`: kotlin.String, `source`: kotlin.String): DocumentHandle {
+            return FfiConverterTypeDocumentHandle.lift(
     uniffiRustCallWithError(LiteMdException) { _status ->
-    UniffiLib.uniffi_litemd_ffi_fn_func_render_blocks_json(
+    UniffiLib.uniffi_litemd_ffi_fn_func_document_from_source_streaming(
     
         
-        FfiConverterString.lower(`documentJson`),
-        FfiConverterUInt.lower(`start`),
-        FfiConverterUInt.lower(`count`),_status)
+        FfiConverterString.lower(`documentId`),
+        FfiConverterString.lower(`source`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `documentOpen`(`documentId`: kotlin.String, `path`: kotlin.String): DocumentHandle {
+            return FfiConverterTypeDocumentHandle.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_document_open(
+    
+        
+        FfiConverterString.lower(`documentId`),
+        FfiConverterString.lower(`path`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * 渐进式打开：首屏只建立前缀索引，后台补全整篇。
+         */
+    @Throws(LiteMdException::class) fun `documentOpenStreaming`(`documentId`: kotlin.String, `path`: kotlin.String): DocumentHandle {
+            return FfiConverterTypeDocumentHandle.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_document_open_streaming(
+    
+        
+        FfiConverterString.lower(`documentId`),
+        FfiConverterString.lower(`path`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * 启动增量搜索，立即返回可拉取、可取消的会话。
+         */
+    @Throws(LiteMdException::class) fun `documentSearchStart`(`handle`: DocumentHandle, `query`: kotlin.String, `caseSensitive`: kotlin.Boolean): SearchHandle {
+            return FfiConverterTypeSearchHandle.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_document_search_start(
+    
+        
+        FfiConverterTypeDocumentHandle.lower(`handle`),
+        FfiConverterString.lower(`query`),
+        FfiConverterBoolean.lower(`caseSensitive`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `layoutNew`(`blockCount`: kotlin.UInt, `defaultHeight`: kotlin.Float): LayoutHandle {
+            return FfiConverterTypeLayoutHandle.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_layout_new(
+    
+        
+        FfiConverterUInt.lower(`blockCount`),
+        FfiConverterFloat.lower(`defaultHeight`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageAddBookmarkJson`(`root`: kotlin.String, `bookmarkJson`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_add_bookmark_json(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`bookmarkJson`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageBookmarksForDocumentJson`(`root`: kotlin.String, `documentId`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_bookmarks_for_document_json(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`documentId`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageBookmarksJson`(`root`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_bookmarks_json(
+    
+        
+        FfiConverterString.lower(`root`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storagePreferencesJson`(`root`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_preferences_json(
+    
+        
+        FfiConverterString.lower(`root`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageReadingProgressJson`(`root`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_reading_progress_json(
+    
+        
+        FfiConverterString.lower(`root`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageRecentFilesJson`(`root`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_recent_files_json(
+    
+        
+        FfiConverterString.lower(`root`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageRecordRecent`(`root`: kotlin.String, `documentId`: kotlin.String, `path`: kotlin.String, `title`: kotlin.String, `now`: kotlin.ULong): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_record_recent(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`documentId`),
+        FfiConverterString.lower(`path`),
+        FfiConverterString.lower(`title`),
+        FfiConverterULong.lower(`now`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageRemoveBookmark`(`root`: kotlin.String, `bookmarkId`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_remove_bookmark(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`bookmarkId`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageRemoveReadingProgress`(`root`: kotlin.String, `documentId`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_remove_reading_progress(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`documentId`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageRemoveRecent`(`root`: kotlin.String, `documentId`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_remove_recent(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`documentId`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageSavePreferencesJson`(`root`: kotlin.String, `preferencesJson`: kotlin.String)
+        = 
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_save_preferences_json(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`preferencesJson`),_status)
+}
+    
+    
+
+    @Throws(LiteMdException::class) fun `storageSaveReadingProgressJson`(`root`: kotlin.String, `progressListJson`: kotlin.String)
+        = 
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_save_reading_progress_json(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`progressListJson`),_status)
+}
+    
+    
+
+    @Throws(LiteMdException::class) fun `storageToggleRecentPin`(`root`: kotlin.String, `documentId`: kotlin.String): kotlin.Boolean? {
+            return FfiConverterOptionalBoolean.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_toggle_recent_pin(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`documentId`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `storageUpsertReadingProgressJson`(`root`: kotlin.String, `progressJson`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_storage_upsert_reading_progress_json(
+    
+        
+        FfiConverterString.lower(`root`),
+        FfiConverterString.lower(`progressJson`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * 启动 Rust 内核下载任务，返回可轮询/取消的句柄。
+         */ fun `updateDownloadStart`(`url`: kotlin.String, `destination`: kotlin.String, `expectedSha256`: kotlin.String?, `expectedSize`: kotlin.ULong?, `resume`: kotlin.Boolean): DownloadHandle {
+            return FfiConverterTypeDownloadHandle.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_update_download_start(
+    
+        
+        FfiConverterString.lower(`url`),
+        FfiConverterString.lower(`destination`),
+        FfiConverterOptionalString.lower(`expectedSha256`),
+        FfiConverterOptionalULong.lower(`expectedSize`),
+        FfiConverterBoolean.lower(`resume`),_status)
+}
+    )
+    }
+    
+
+    @Throws(LiteMdException::class) fun `updateInfoJson`(`releaseJson`: kotlin.String, `currentVersion`: kotlin.String, `platform`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(LiteMdException) { _status ->
+    UniffiLib.uniffi_litemd_ffi_fn_func_update_info_json(
+    
+        
+        FfiConverterString.lower(`releaseJson`),
+        FfiConverterString.lower(`currentVersion`),
+        FfiConverterString.lower(`platform`),_status)
 }
     )
     }

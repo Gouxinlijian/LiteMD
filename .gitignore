@@ -5,6 +5,7 @@
 # 系统 / IDE
 .DS_Store
 .idea/
+.openidea/
 *.local
 
 # 构建与发布产物
@@ -19,6 +20,7 @@ apps/windows/**/bin/
 apps/windows/**/obj/
 apps/windows/bin/
 apps/windows/obj/
+apps/macos/build/
 .build/
 DerivedData/
 
@@ -29,3 +31,6 @@ signing.env.json
 
 # 本地构建输出
 /build/
+
+# Android 原生库构建产物
+apps/android/**/jniLibs/

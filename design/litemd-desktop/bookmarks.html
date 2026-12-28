@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>书签 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <c-titlebar title="简单阅读，专注当下 — LiteMD" os="mac">
+      <a class="icon-btn" href="search.html" aria-label="文内搜索" title="文内搜索（⌘F）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="添加书签" title="添加书签（⌘D）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-sun-outline"></use></svg>
+      </button>
+      <a class="icon-btn" href="settings.html" aria-label="打开设置" title="设置（⌘,）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-titlebar>
+
+    <div class="workspace">
+      <c-sidebar active="mark">
+        <div class="group-label"><span>书签 · 3</span><button class="icon-btn" type="button" aria-label="为当前位置添加书签"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-plus-outline"></use></svg></button></div>
+        <div class="side-list">
+          <a class="bookmark-row" href="reader.html#s1">
+            <p class="bookmark-quote">好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p>
+            <div class="bookmark-meta"><span>01 · 先让页面安静</span><span>42%</span></div>
+          </a>
+          <a class="bookmark-row" href="reader.html#s2-1">
+            <p class="bookmark-quote">当前位置，永远可见</p>
+            <div class="bookmark-meta"><span>02 · 目录是阅读的地图</span><span>68%</span></div>
+          </a>
+          <a class="bookmark-row" href="reader.html#s3-1">
+            <p class="bookmark-quote">默认值也是设计</p>
+            <div class="bookmark-meta"><span>03 · 工具应当退后</span><span>91%</span></div>
+          </a>
+        </div>
+      </c-sidebar>
+
+      <main class="reader-scroll" aria-label="文档正文">
+        <article class="doc">
+          <header class="doc-head">
+            <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+            <h1>简单阅读，专注当下</h1>
+            <p class="doc-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+            <div class="doc-meta">
+              <span>LiteMD 设计组</span>
+              <span>2026 年 12 月 28 日</span>
+              <span>约 8 分钟</span>
+            </div>
+          </header>
+          <div class="doc-body">
+            <section id="s1">
+              <h2><span class="h-num">01</span>先让页面安静</h2>
+              <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签——没有任何一像素是为了展示装饰而存在的。</p>
+              <p>阅读器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+              <blockquote><p>好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+              <h3 id="s1-1">一张纸的秩序</h3>
+              <p>正文宽度默认 800px，行高 1.9。这个尺度不是为了看起来“杂志”，而是让每行落在 30 到 40 个汉字之间，眼睛回行不需要寻找下一行的开头。</p>
+            </section>
+            <section id="s2">
+              <h2><span class="h-num">02</span>目录是阅读的地图</h2>
+              <p>长文档最需要的不是更多按钮，而是方位感。目录始终留在左侧，当前章节用一枚朱砂色的细竖线标记。</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg><code>~/Documents/LiteMD/设计手记.md</code></span>
+      <span class="status-right"><span>已读 <strong>42%</strong></span><span class="sep"></span><span>1,840 字</span><span class="sep"></span><span>剩余约 5 分钟</span></span>
+    </footer>
+  </div>
+</body>
+</html>

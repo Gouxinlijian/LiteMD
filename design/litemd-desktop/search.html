@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>文内搜索 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <c-titlebar title="简单阅读，专注当下 — LiteMD" os="mac">
+      <a class="icon-btn" href="search.html" aria-label="文内搜索" title="文内搜索（⌘F）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="添加书签" title="添加书签（⌘D）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+      <a class="icon-btn" href="settings.html" aria-label="打开设置" title="设置（⌘,）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-titlebar>
+
+    <div class="workspace">
+      <c-sidebar active="toc">
+        <ol class="toc">
+          <li><a class="is-current" href="reader.html#s1"><span class="toc-num">01</span>先让页面安静</a>
+            <ol><li><a href="reader.html#s1-1"><span class="toc-num">1.1</span>一张纸的秩序</a></li><li><a href="reader.html#s1-2"><span class="toc-num">1.2</span>把选择留到需要时</a></li></ol>
+          </li>
+          <li><a href="reader.html#s2"><span class="toc-num">02</span>目录是阅读的地图</a></li>
+          <li><a href="reader.html#s3"><span class="toc-num">03</span>工具应当退后</a></li>
+        </ol>
+      </c-sidebar>
+
+      <main class="reader-scroll" aria-label="文档正文">
+        <div class="search-dock">
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+            <input class="search-input" type="search" value="阅读" aria-label="在文档中搜索" autofocus>
+            <span class="search-count">1 / 3</span>
+            <span class="search-nav">
+              <button class="icon-btn" type="button" aria-label="上一个结果" title="上一个结果（⇧⏎）"><svg class="icon" style="transform: rotate(180deg);" aria-hidden="true"><use href="icons.svg#ic-tabler-arrow-up-outline"></use></svg></button>
+              <button class="icon-btn" type="button" aria-label="下一个结果" title="下一个结果（⏎）"><svg class="icon" style="transform: rotate(180deg);" aria-hidden="true"><use href="icons.svg#ic-tabler-arrow-up-outline"></use></svg></button>
+            </span>
+            <a class="icon-btn search-close" href="reader.html" aria-label="关闭搜索" title="关闭（Esc）">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-x-outline"></use></svg>
+            </a>
+          </div>
+          <div class="search-results">
+            <a class="search-result is-current" href="#hit-1">
+              <div class="search-result-title"><span>01 · 先让页面安静</span><span>第 2 段</span></div>
+              <div class="search-result-snippet">阅读器的本分是让文字持续在前……让“读”和“操作”在视觉上自然分开。</div>
+            </a>
+            <a class="search-result" href="#hit-2">
+              <div class="search-result-title"><span>02 · 目录是阅读的地图</span><span>第 1 段</span></div>
+              <div class="search-result-snippet">目录始终留在左侧，当前章节用一枚朱砂色的细竖线标记。</div>
+            </a>
+            <a class="search-result" href="#hit-3">
+              <div class="search-result-title"><span>03 · 工具应当退后</span><span>第 1 段</span></div>
+              <div class="search-result-snippet">搜索、主题、字号、全屏，这些工具都在需要时出现。</div>
+            </a>
+          </div>
+        </div>
+
+        <article class="doc">
+          <header class="doc-head">
+            <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+            <h1>简单阅读，专注当下</h1>
+            <p class="doc-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+            <div class="doc-meta"><span>LiteMD 设计组</span><span>2026 年 12 月 28 日</span><span>约 8 分钟</span></div>
+          </header>
+          <div class="doc-body">
+            <section id="s1">
+              <h2><span class="h-num">01</span>先让页面安静</h2>
+              <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的<mark class="hit" id="hit-1">阅读</mark>位置。</p>
+              <p><mark class="hit is-current">阅读</mark>器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+              <blockquote><p>好的<mark class="hit" id="hit-2">阅读</mark>器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+              <p>文内搜索把命中直接放在文字里，而不是把读者带到另一个结果列表。上下翻跳时，当前命中保持朱砂色，其余命中只做浅染。</p>
+            </section>
+            <section id="s2">
+              <h2><span class="h-num">02</span>目录是<mark class="hit" id="hit-3">阅读</mark>的地图</h2>
+              <p>长文档最需要的不是更多按钮，而是方位感。</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg><code>~/Documents/LiteMD/设计手记.md</code></span>
+      <span class="status-right"><span>搜索 “阅读”</span><span class="sep"></span><span>3 处结果</span></span>
+    </footer>
+  </div>
+</body>
+</html>

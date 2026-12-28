@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app 390x844">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>目录 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="phone">
+    <c-statusbar></c-statusbar>
+    <header class="m-reader-head">
+      <a class="m-iconbtn" href="library.html" aria-label="返回书库">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-left-outline"></use></svg>
+      </a>
+      <div class="m-title">
+        <span class="m-title-main">简单阅读，专注当下</span>
+        <span class="m-title-sub">设计手记 · 已读 42%</span>
+      </div>
+      <button class="m-iconbtn" type="button" aria-label="添加书签">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+    </header>
+    <div class="m-progress-line"><span style="width: 42%"></span></div>
+
+    <main class="m-scroll m-reader-scroll m-under-sheet" aria-label="文档正文">
+      <article class="m-article">
+        <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+        <h1>简单阅读，专注当下</h1>
+        <p class="m-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+        <div class="m-meta">LiteMD 设计组 · 约 8 分钟</div>
+        <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签。</p>
+        <blockquote><p>好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+      </article>
+    </main>
+
+    <a class="m-sheet-scrim" href="reader.html" aria-label="关闭目录"></a>
+    <section class="m-sheet" aria-label="文档目录">
+      <div class="m-sheet-handle"></div>
+      <div class="m-sheet-head">
+        <h2>目录</h2>
+        <span>3 个章节</span>
+        <a class="m-iconbtn" href="reader.html" aria-label="关闭目录">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-x-outline"></use></svg>
+        </a>
+      </div>
+      <div class="m-sheet-scroll">
+        <a class="m-outline-item is-current" href="reader.html#s1"><span class="num">01</span>先让页面安静</a>
+        <a class="m-outline-item sub" href="reader.html#s1-1"><span class="num">1.1</span>一张纸的秩序</a>
+        <a class="m-outline-item" href="reader.html#s2"><span class="num">02</span>目录是阅读的地图</a>
+        <a class="m-outline-item" href="reader.html#s3"><span class="num">03</span>工具应当退后</a>
+      </div>
+      <c-safe-bottom></c-safe-bottom>
+    </section>
+  </div>
+</body>
+</html>

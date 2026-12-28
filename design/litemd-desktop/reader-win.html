@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop windows 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>阅读 · LiteMD（Windows）</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="os-win">
+  <div class="app">
+    <c-titlebar title="简单阅读，专注当下 — LiteMD" os="win">
+      <a class="icon-btn" href="search.html" aria-label="文内搜索" title="文内搜索（Ctrl+F）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="添加书签" title="添加书签（Ctrl+D）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-sun-outline"></use></svg>
+      </button>
+      <a class="icon-btn" href="settings.html" aria-label="打开设置" title="设置（Ctrl+,）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-titlebar>
+    <nav class="win-menu" aria-label="应用菜单">
+      <button type="button">文件</button>
+      <button type="button">编辑</button>
+      <button type="button">查看</button>
+      <button type="button">帮助</button>
+    </nav>
+
+    <div class="workspace">
+      <c-sidebar active="toc">
+        <ol class="toc">
+          <li><a class="is-current" href="reader-win.html#s1"><span class="toc-num">01</span>先让页面安静</a>
+            <ol><li><a href="reader-win.html#s1-1"><span class="toc-num">1.1</span>一张纸的秩序</a></li><li><a href="reader-win.html#s1-2"><span class="toc-num">1.2</span>把选择留到需要时</a></li></ol>
+          </li>
+          <li><a href="reader-win.html#s2"><span class="toc-num">02</span>目录是阅读的地图</a></li>
+          <li><a href="reader-win.html#s3"><span class="toc-num">03</span>工具应当退后</a></li>
+        </ol>
+      </c-sidebar>
+
+      <main class="reader-scroll" aria-label="文档正文">
+        <article class="doc">
+          <header class="doc-head">
+            <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+            <h1>简单阅读，专注当下</h1>
+            <p class="doc-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+            <div class="doc-meta"><span>LiteMD 设计组</span><span>2026 年 12 月 28 日</span><span>约 8 分钟</span></div>
+          </header>
+          <div class="doc-body">
+            <section id="s1">
+              <h2><span class="h-num">01</span>先让页面安静</h2>
+              <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签——没有任何一像素是为了展示装饰而存在的。</p>
+              <p>阅读器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+              <blockquote><p>好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+              <h3 id="s1-1">一张纸的秩序</h3>
+              <p>正文宽度默认 800px，行高 1.9。这个尺度不是为了看起来“杂志”，而是让每行落在 30 到 40 个汉字之间，眼睛回行不需要寻找下一行的开头。</p>
+            </section>
+            <section id="s2">
+              <h2><span class="h-num">02</span>目录是阅读的地图</h2>
+              <p>长文档最需要的不是更多按钮，而是方位感。目录始终留在左侧，当前章节用一枚朱砂色的细竖线标记。</p>
+            </section>
+            <section id="s3">
+              <h2><span class="h-num">03</span>工具应当退后</h2>
+              <p>搜索、主题、字号、全屏，这些工具都在需要时出现。它们没有消失，只是被放回应该在的位置：标题栏右侧的四个小图标，以及设置里一组有名字的开关。</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg><code>C:\Users\jett\Documents\LiteMD\设计手记.md</code></span>
+      <span class="status-right"><span>已读 <strong>42%</strong></span><span class="sep"></span><span>1,840 字</span><span class="sep"></span><span>Windows 11</span></span>
+    </footer>
+  </div>
+</body>
+</html>

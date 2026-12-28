@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <title>LiteMD · 应用图标</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background:
+        radial-gradient(circle at 8% 4%, oklch(96% 0.018 85 / 0.9), transparent 34%),
+        var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      padding: 30px 44px 18px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .icon-board { width: min(1192px, 100%); display: grid; gap: 18px; align-content: start; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      align-items: center;
+      padding: 30px 36px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 92% 8%, oklch(42% 0.04 55 / 0.5), transparent 42%),
+        var(--color-hero);
+      color: var(--color-hero-ink);
+      box-shadow: var(--shadow-md);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(oklch(100% 0 0 / 0.055) 0.7px, transparent 0.8px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(90deg, transparent 20%, black 100%);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--color-hero-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+    }
+    .lede {
+      margin: 14px 0 20px;
+      max-width: 46ch;
+      color: var(--color-hero-muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .principles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .principles span {
+      border: 1px solid var(--color-hero-line);
+      border-radius: var(--radius-full);
+      padding: 6px 12px;
+      color: var(--color-hero-ink);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .hero-mark {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+    }
+    .hero-mark img { width: 264px; height: 264px; display: block; filter: drop-shadow(0 24px 30px oklch(0% 0 0 / 0.3)); }
+    .study, .contexts {
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+    .study { padding: 20px 28px 22px; }
+    .study-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+    h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
+    .study-head p { margin: 0; color: var(--color-muted); font-size: 13px; }
+    .size-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 16px;
+      padding: 16px 20px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+    }
+    .size-card { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 74px; }
+    .size-card img { display: block; }
+    .size-card span { color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; }
+    .contexts { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 0; overflow: hidden; }
+    .ctx { padding: 16px 22px 18px; min-width: 0; }
+    .ctx + .ctx { border-left: 1px solid var(--color-line); }
+    h3 {
+      margin: 0 0 12px;
+      color: var(--color-muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .dock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid oklch(100% 0 0 / 0.14);
+      border-radius: 16px;
+      background: linear-gradient(180deg, oklch(42% 0.015 80 / 0.8), oklch(25% 0.012 80 / 0.92));
+      box-shadow: 0 10px 22px oklch(20% 0.02 75 / 0.18);
+    }
+    .dock img { width: 44px; height: 44px; display: block; }
+    .dock-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, oklch(78% 0.03 80), oklch(57% 0.025 75));
+      box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.25);
+    }
+    .dock-tile:nth-child(3) { background: linear-gradient(145deg, oklch(63% 0.065 205), oklch(45% 0.06 205)); }
+    .dock-tile:nth-child(4) { background: linear-gradient(145deg, oklch(71% 0.07 70), oklch(52% 0.075 60)); }
+    .taskbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--color-hero);
+      box-shadow: 0 10px 22px oklch(20% 0.02 75 / 0.2);
+    }
+    .taskbar img { width: 32px; height: 32px; padding: 4px; border-radius: 7px; background: oklch(100% 0 0 / 0.09); display: block; }
+    .taskbar-dot { width: 26px; height: 4px; border-radius: 999px; background: var(--color-hero-accent); margin: 0 3px 0 -1px; }
+    .taskbar-tile { width: 24px; height: 24px; border-radius: 7px; background: oklch(100% 0 0 / 0.16); }
+    .android {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .android img {
+      width: 64px;
+      height: 64px;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 10px 20px oklch(20% 0.02 75 / 0.2);
+    }
+    .android-copy { display: grid; gap: 4px; }
+    .android-copy strong { font-size: 14px; font-weight: 600; }
+    .android-copy small { color: var(--color-muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="icon-board">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LITEMD · APPLICATION ICON</p>
+        <h1>纸墨与朱印</h1>
+        <p class="lede">一页暖纸，折角为记；一枚朱印，刻着 M。墨色底板让纸面安静地亮起来，朱红只出现一处，像读书时落下的印记。</p>
+        <div class="principles">
+          <span>折角纸页</span>
+          <span>朱文 M 印</span>
+          <span>墨色底板</span>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <img src="icon.svg" alt="LiteMD 应用图标">
+      </div>
+    </section>
+
+    <section class="study">
+      <div class="study-head">
+        <h2>缩小，仍然认得</h2>
+        <p>16px 记住朱红，32px 读出纸页，大尺寸再看折角与 M。</p>
+      </div>
+      <div class="size-strip">
+        <div class="size-card"><img src="icon.svg" width="120" height="120" alt="120 px 图标"><span>120 px</span></div>
+        <div class="size-card"><img src="icon.svg" width="80" height="80" alt="80 px 图标"><span>80 px</span></div>
+        <div class="size-card"><img src="icon.svg" width="56" height="56" alt="56 px 图标"><span>56 px</span></div>
+        <div class="size-card"><img src="icon.svg" width="36" height="36" alt="36 px 图标"><span>36 px</span></div>
+        <div class="size-card"><img src="icon.svg" width="24" height="24" alt="24 px 图标"><span>24 px</span></div>
+        <div class="size-card"><img src="icon.svg" width="16" height="16" alt="16 px 图标"><span>16 px</span></div>
+      </div>
+    </section>
+
+    <section class="contexts">
+      <article class="ctx">
+        <h3>macOS Dock</h3>
+        <div class="dock">
+          <div class="dock-tile"></div>
+          <div class="dock-tile"></div>
+          <img src="icon.svg" alt="LiteMD 在 macOS Dock 中">
+          <div class="dock-tile"></div>
+          <div class="dock-tile"></div>
+        </div>
+      </article>
+      <article class="ctx">
+        <h3>Windows 任务栏</h3>
+        <div class="taskbar">
+          <div class="taskbar-tile"></div>
+          <img src="icon.svg" alt="LiteMD 在 Windows 任务栏中">
+          <span class="taskbar-dot"></span>
+          <div class="taskbar-tile"></div>
+        </div>
+      </article>
+      <article class="ctx">
+        <h3>Android 主屏</h3>
+        <div class="android">
+          <img src="icon.svg" alt="LiteMD 在 Android 主屏中">
+          <div class="android-copy">
+            <strong>LiteMD</strong>
+            <small>Markdown 阅读</small>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

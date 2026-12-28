@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#302920"/>
+      <stop offset="0.52" stop-color="#211C16"/>
+      <stop offset="1" stop-color="#14110D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.26" cy="0.12" r="0.78">
+      <stop offset="0" stop-color="#FFF7EA" stop-opacity="0.17"/>
+      <stop offset="0.52" stop-color="#FFF7EA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0.08" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#FFFCF3"/>
+      <stop offset="0.55" stop-color="#F7F0E1"/>
+      <stop offset="1" stop-color="#EADFC9"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E3D5BC"/>
+      <stop offset="1" stop-color="#C4AF8C"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0.05" y1="0" x2="0.95" y2="1">
+      <stop offset="0" stop-color="#D06446"/>
+      <stop offset="0.5" stop-color="#B7472E"/>
+      <stop offset="1" stop-color="#8D2F1D"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="155%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <filter id="pageShadow" x="-25%" y="-25%" width="150%" height="155%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="112" y="112" width="800" height="800" rx="184" fill="url(#ink)"/>
+    <rect x="112" y="112" width="800" height="800" rx="184" fill="url(#glow)"/>
+    <rect x="124" y="124" width="776" height="776" rx="172" fill="none" stroke="#F7F1E5" stroke-opacity="0.10" stroke-width="8"/>
+  </g>
+
+  <g filter="url(#pageShadow)">
+    <path d="M 346 250 H 606 L 724 368 V 742 Q 724 778 688 778 H 346 Q 312 778 312 742 V 286 Q 312 250 346 250 Z" fill="url(#paper)"/>
+    <path d="M 606 250 L 724 368 H 654 Q 622 368 622 336 V 250 Z" fill="url(#fold)"/>
+    <path d="M 622 250 V 336 Q 622 368 654 368 H 724" fill="none" stroke="#9A8769" stroke-opacity="0.38" stroke-width="4"/>
+    <rect x="386" y="446" width="258" height="20" rx="10" fill="#26221C" fill-opacity="0.52"/>
+    <rect x="386" y="494" width="182" height="20" rx="10" fill="#26221C" fill-opacity="0.34"/>
+    <rect x="386" y="542" width="226" height="20" rx="10" fill="#26221C" fill-opacity="0.34"/>
+    <rect x="386" y="650" width="126" height="18" rx="9" fill="#26221C" fill-opacity="0.22"/>
+  </g>
+
+  <g transform="rotate(-5 650 670)">
+    <rect x="552" y="572" width="204" height="204" rx="42" fill="url(#seal)" filter="url(#pageShadow)"/>
+    <rect x="568" y="588" width="172" height="172" rx="30" fill="none" stroke="#FFF7F0" stroke-opacity="0.32" stroke-width="6"/>
+    <path d="M 602 714 V 630 L 654 682 L 706 630 V 714" fill="none" stroke="#FFF7F0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

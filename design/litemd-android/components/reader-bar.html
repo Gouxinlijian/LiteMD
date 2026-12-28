@@ -1,0 +1,29 @@
+<nav class="m-rb" data-status="{{active | none}}" aria-label="阅读工具">
+  <a class="m-rb-item" data-tab="toc" href="outline.html">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-menu-outline"></use></svg>
+    <span>目录</span>
+  </a>
+  <a class="m-rb-item" data-tab="search" href="search.html">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+    <span>搜索</span>
+  </a>
+  <button class="m-rb-item" data-tab="mark" type="button">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+    <span>书签</span>
+  </button>
+  <a class="m-rb-item" data-tab="more" href="settings.html">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+    <span>设置</span>
+  </a>
+</nav>
+<style>
+  .m-rb { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 0; height: 92px; padding: 5px 8px 34px; border-top: 1px solid var(--color-line-subtle); background: var(--color-surface); }
+  .m-rb .m-rb-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--color-muted); font-family: var(--font-sans); font-size: 11px; line-height: 1.2; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  .m-rb .m-rb-item:hover { background: color-mix(in oklch, var(--color-text) 5%, transparent); }
+  .m-rb .m-rb-item:active { transform: scale(.95); }
+  .m-rb .m-rb-item .icon { width: 22px; height: 22px; }
+  .m-rb[data-status="toc"] .m-rb-item[data-tab="toc"],
+  .m-rb[data-status="search"] .m-rb-item[data-tab="search"],
+  .m-rb[data-status="mark"] .m-rb-item[data-tab="mark"],
+  .m-rb[data-status="more"] .m-rb-item[data-tab="more"] { color: var(--color-primary); font-weight: 600; }
+</style>

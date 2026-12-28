@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app 390x844">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>阅读 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="phone">
+    <c-statusbar></c-statusbar>
+    <header class="m-reader-head">
+      <a class="m-iconbtn" href="library.html" aria-label="返回书库">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-left-outline"></use></svg>
+      </a>
+      <div class="m-title">
+        <span class="m-title-main">简单阅读，专注当下</span>
+        <span class="m-title-sub">设计手记 · 已读 42%</span>
+      </div>
+      <button class="m-iconbtn" type="button" aria-label="添加书签">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+    </header>
+    <div class="m-progress-line"><span style="width: 42%"></span></div>
+
+    <main class="m-scroll m-reader-scroll" aria-label="文档正文">
+      <article class="m-article">
+        <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+        <h1>简单阅读，专注当下</h1>
+        <p class="m-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+        <div class="m-meta">LiteMD 设计组 · 约 8 分钟</div>
+
+        <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签——没有任何一像素是为了展示装饰而存在的。</p>
+        <p id="hit-1"><mark class="hit">阅读</mark>器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+        <blockquote id="hit-2"><p>好的<mark class="hit">阅读</mark>器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+
+        <h2 id="s1"><span class="h-num">01</span>先让页面安静</h2>
+        <p>正文宽度覆盖窗口的可用宽度，左右各留 22px 呼吸。手机上的每一行大约 18 到 22 个汉字，行高 1.9——不是为了看起来“杂志”，而是让眼睛回行不需要寻找下一行的开头。</p>
+        <p>目录、搜索、书签和设置守在拇指可以触达的底栏；阅读时点正文空白处，上下栏收起，屏幕上只剩文字。</p>
+
+        <h3 id="s1-1">一张纸的秩序</h3>
+        <p>正文、引用与代码块使用同一套字阶。下面的代码块演示了阅读进度恢复的顺序：章节锚点优先，文件被改过时回退到百分比。</p>
+        <pre><code>// 文件变化时，优先回到章节锚点，其次才是百分比
+fn resolve_position(progress, file_hash) -&gt; ResolvedPosition {
+    if progress.file_hash == file_hash {
+        return progress.anchor;
+    }
+    progress.percent_or(0)
+}</code></pre>
+        <p class="m-figcaption">图 1 · 阅读进度的恢复顺序：章节锚点 → 百分比 → 文首</p>
+
+        <h2 id="s2"><span class="h-num">02</span>目录是<mark class="hit" id="hit-3">阅读</mark>的地图</h2>
+        <p>长文档最需要的不是更多按钮，而是方位感。点底栏的「目录」，当前章节用朱砂色的细竖线标记；滚动正文时它跟着更新，但不会跳动或打断视线。</p>
+        <p>书签同样使用文本锚点，而不是固定的像素偏移。即使你换了字号、改了窗口大小，双击书签仍然会落回原来的段落。</p>
+
+        <h2 id="s3"><span class="h-num">03</span>工具应当退后</h2>
+        <p>搜索、主题、字号、全屏，这些工具都在需要时出现。它们没有消失，只是被放回应该在的位置：底栏的四个图标，以及设置里一组有名字的开关。</p>
+      </article>
+    </main>
+
+    <c-reader-bar active="none"></c-reader-bar>
+  </div>
+</body>
+</html>

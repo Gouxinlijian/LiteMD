@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="desktop 1280x800">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>最近文件 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <c-titlebar title="简单阅读，专注当下 — LiteMD" os="mac">
+      <a class="icon-btn" href="search.html" aria-label="文内搜索" title="文内搜索（⌘F）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-search-outline"></use></svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="添加书签" title="添加书签（⌘D）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-bookmark-outline"></use></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-sun-outline"></use></svg>
+      </button>
+      <a class="icon-btn" href="settings.html" aria-label="打开设置" title="设置（⌘,）">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-settings-outline"></use></svg>
+      </a>
+    </c-titlebar>
+
+    <div class="workspace">
+      <c-sidebar active="recent">
+        <div class="group-label"><span>置顶</span><span>2</span></div>
+        <div class="side-list">
+          <div class="file-row is-active">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">简单阅读，专注当下</div><div class="file-row-meta">设计手记.md · 42%</div></div>
+            <div class="file-row-end"><button class="pin-btn is-pinned" type="button" aria-label="取消置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-filled"></use></svg></button></div>
+          </div>
+          <div class="file-row">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">Rust 重构笔记</div><div class="file-row-meta">notes/rust-refactor.md · 18%</div></div>
+            <div class="file-row-end"><button class="pin-btn is-pinned" type="button" aria-label="取消置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-filled"></use></svg></button></div>
+          </div>
+        </div>
+        <div class="group-label"><span>最近打开</span><span>4</span></div>
+        <div class="side-list" style="padding-top: 0;">
+          <div class="file-row">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">Markdown 语法速查</div><div class="file-row-meta">今天 18:32 · 71%</div></div>
+            <div class="file-row-end"><button class="pin-btn" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button></div>
+          </div>
+          <div class="file-row">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">LiteMD 发布清单</div><div class="file-row-meta">今天 16:05 · 12%</div></div>
+            <div class="file-row-end"><button class="pin-btn" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button></div>
+          </div>
+          <div class="file-row">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">阅读器设计原则</div><div class="file-row-meta">昨天 21:14 · 100%</div></div>
+            <div class="file-row-end"><button class="pin-btn" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button></div>
+          </div>
+          <div class="file-row">
+            <span class="file-glyph"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg></span>
+            <div class="file-row-main"><div class="file-row-title">安卓端打包记录</div><div class="file-row-meta">昨天 15:40 · 36%</div></div>
+            <div class="file-row-end"><button class="pin-btn" type="button" aria-label="置顶"><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-star-outline"></use></svg></button></div>
+          </div>
+        </div>
+      </c-sidebar>
+
+      <main class="reader-scroll" aria-label="文档正文">
+        <article class="doc">
+          <header class="doc-head">
+            <div class="doc-kicker">设计手记 <span>·</span> 第 01 期</div>
+            <h1>简单阅读，专注当下</h1>
+            <p class="doc-deck">一个 Markdown 阅读器的安静之道：页面不抢戏，工具在需要时出现，读者永远知道自己在哪里。</p>
+            <div class="doc-meta">
+              <span>LiteMD 设计组</span>
+              <span>2026 年 12 月 28 日</span>
+              <span>约 8 分钟</span>
+            </div>
+          </header>
+          <div class="doc-body">
+            <section id="s1">
+              <h2><span class="h-num">01</span>先让页面安静</h2>
+              <p>打开一份文档时，视线首先落在标题上，而不是工具栏。我们把界面压到只剩纸、目录和一个安静的书签——没有任何一像素是为了展示装饰而存在的。</p>
+              <p>阅读器的本分是让文字持续在前。Markdown 的标题层级、引用、代码块和表格都保留原貌，但颜色收敛到墨与纸之间；<strong>正文用衬线字，界面用无衬线字</strong>，让“读”和“操作”在视觉上自然分开。</p>
+              <blockquote><p>好的阅读器像一张干净的桌子：你坐下时，只看见纸和光。</p></blockquote>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#ic-tabler-file-outline"></use></svg><code>~/Documents/LiteMD/设计手记.md</code></span>
+      <span class="status-right"><span>已读 <strong>42%</strong></span><span class="sep"></span><span>最近 20 个文件</span><span class="sep"></span><span>本地存储</span></span>
+    </footer>
+  </div>
+</body>
+</html>

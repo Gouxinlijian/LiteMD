@@ -1,0 +1,15 @@
+{
+  "screens": {
+    "installer.html": {
+      "original": {
+        "kind": "desktop",
+        "size": "720x480"
+      }
+    }
+  },
+  "devices": [
+    "720x480",
+    "1280x800"
+  ],
+  "format": "dsh-design-studio/page-settings@1"
+}

@@ -2,14 +2,16 @@ use std::collections::HashMap;
 
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
-use crate::model::{Block, Inline, ListItem, OutlineItem, RenderDocument};
+use crate::model::{Alignment, Block, Inline, ListItem, OutlineItem, RenderDocument};
+use crate::text::inline_plain_text;
 
 /// 解析 Markdown 源为结构化渲染文档。
 ///
-/// M1 支持 CommonMark 基础块/行内、删除线、任务列表、原始 HTML 透传；
-/// 表格、脚注、数学公式留待 M2。
+/// 支持 CommonMark 基础块/行内、删除线、任务列表、表格与原始 HTML 透传；
+/// 脚注与数学公式以纯文本保留。
 pub fn parse_markdown(document_id: impl Into<String>, source: &str) -> RenderDocument {
-    let options = Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TASKLISTS;
+    let options =
+        Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TASKLISTS | Options::ENABLE_TABLES;
     let parser = Parser::new_ext(source, options);
     let mut builder = Builder::new();
     for event in parser {
@@ -47,6 +49,9 @@ enum Active {
     HtmlBlock {
         html: String,
     },
+    TableCell {
+        inlines: Vec<Inline>,
+    },
 }
 
 enum InlineFrame {
@@ -72,6 +77,15 @@ struct Builder {
     outline: Vec<OutlineItem>,
     slug_counts: HashMap<String, usize>,
     pending_task_marker: Option<bool>,
+    table: Option<TableBuilder>,
+}
+
+struct TableBuilder {
+    alignments: Vec<Alignment>,
+    header: Vec<Vec<Inline>>,
+    rows: Vec<Vec<Vec<Inline>>>,
+    current_row: Vec<Vec<Inline>>,
+    in_header: bool,
 }
 
 impl Builder {
@@ -83,6 +97,7 @@ impl Builder {
             outline: Vec::new(),
             slug_counts: HashMap::new(),
             pending_task_marker: None,
+            table: None,
         }
     }
 
@@ -93,14 +108,16 @@ impl Builder {
             Event::Text(text) => {
                 self.ensure_inline_context();
                 match self.active.as_mut() {
-                Some(Active::Paragraph { .. }) | Some(Active::Heading { .. }) => {
-                    self.push_inline(Inline::Text {
-                        text: text.into_string(),
-                    });
-                }
-                Some(Active::CodeBlock { code, .. }) => code.push_str(&text),
-                Some(Active::HtmlBlock { html }) => html.push_str(&text),
-                None => {}
+                    Some(Active::Paragraph { .. })
+                    | Some(Active::Heading { .. })
+                    | Some(Active::TableCell { .. }) => {
+                        self.push_inline(Inline::Text {
+                            text: text.into_string(),
+                        });
+                    }
+                    Some(Active::CodeBlock { code, .. }) => code.push_str(&text),
+                    Some(Active::HtmlBlock { html }) => html.push_str(&text),
+                    None => {}
                 }
             }
             Event::Code(text) => {
@@ -187,16 +204,48 @@ impl Builder {
                 });
             }
             Tag::HtmlBlock => {
-                self.active = Some(Active::HtmlBlock { html: String::new() });
+                self.active = Some(Active::HtmlBlock {
+                    html: String::new(),
+                });
             }
             Tag::List(start) => self.containers.push(Container::List {
                 ordered: start.is_some(),
                 start,
                 items: Vec::new(),
             }),
-            Tag::Item => self.containers.push(Container::Item {
-                blocks: Vec::new(),
-            }),
+            Tag::Item => self.containers.push(Container::Item { blocks: Vec::new() }),
+            Tag::Table(alignments) => {
+                self.table = Some(TableBuilder {
+                    alignments: alignments
+                        .into_iter()
+                        .map(|alignment| match alignment {
+                            pulldown_cmark::Alignment::None => Alignment::None,
+                            pulldown_cmark::Alignment::Left => Alignment::Left,
+                            pulldown_cmark::Alignment::Center => Alignment::Center,
+                            pulldown_cmark::Alignment::Right => Alignment::Right,
+                        })
+                        .collect(),
+                    header: Vec::new(),
+                    rows: Vec::new(),
+                    current_row: Vec::new(),
+                    in_header: false,
+                });
+            }
+            Tag::TableHead => {
+                if let Some(table) = self.table.as_mut() {
+                    table.in_header = true;
+                }
+            }
+            Tag::TableRow => {
+                if let Some(table) = self.table.as_mut() {
+                    table.current_row.clear();
+                }
+            }
+            Tag::TableCell => {
+                self.active = Some(Active::TableCell {
+                    inlines: Vec::new(),
+                });
+            }
             Tag::Emphasis => {
                 self.ensure_inline_context();
                 self.inline_stack.push(InlineFrame::Emphasis(Vec::new()));
@@ -311,6 +360,36 @@ impl Builder {
                     });
                 }
             }
+            TagEnd::TableCell => {
+                if let Some(Active::TableCell { inlines }) = self.active.take() {
+                    if let Some(table) = self.table.as_mut() {
+                        table.current_row.push(inlines);
+                    }
+                }
+            }
+            TagEnd::TableHead => {
+                if let Some(table) = self.table.as_mut() {
+                    if table.in_header {
+                        table.header = std::mem::take(&mut table.current_row);
+                        table.in_header = false;
+                    }
+                }
+            }
+            TagEnd::TableRow => {
+                if let Some(table) = self.table.as_mut() {
+                    let row = std::mem::take(&mut table.current_row);
+                    table.rows.push(row);
+                }
+            }
+            TagEnd::Table => {
+                if let Some(table) = self.table.take() {
+                    self.push_block(Block::Table {
+                        alignments: table.alignments,
+                        header: table.header,
+                        rows: table.rows,
+                    });
+                }
+            }
             TagEnd::Emphasis
             | TagEnd::Strong
             | TagEnd::Strikethrough
@@ -360,7 +439,7 @@ impl Builder {
             .rev()
             .find(|frame| matches!(frame, InlineFrame::Image { .. }))
         {
-            collect_plain(std::slice::from_ref(&inline), alt);
+            alt.push_str(&inline_plain_text(std::slice::from_ref(&inline)));
             return;
         }
         if let Some(frame) = self.inline_stack.last_mut() {
@@ -370,13 +449,14 @@ impl Builder {
                 | InlineFrame::Strikethrough(children)
                 | InlineFrame::Link { children, .. } => merge_text(children, inline),
                 InlineFrame::Image { alt, .. } => {
-                    collect_plain(std::slice::from_ref(&inline), alt);
+                    alt.push_str(&inline_plain_text(std::slice::from_ref(&inline)));
                 }
             }
             return;
         }
-        if let Some(Active::Paragraph { inlines, .. }) | Some(Active::Heading { inlines, .. }) =
-            self.active.as_mut()
+        if let Some(Active::Paragraph { inlines, .. })
+        | Some(Active::Heading { inlines, .. })
+        | Some(Active::TableCell { inlines }) = self.active.as_mut()
         {
             merge_text(inlines, inline);
         }
@@ -404,14 +484,44 @@ impl Builder {
     }
 
     fn finish(self, document_id: String) -> RenderDocument {
-        let blocks = match self.containers.into_iter().next() {
+        let mut blocks = match self.containers.into_iter().next() {
             Some(Container::Document(blocks)) => blocks,
             _ => Vec::new(),
         };
+        let outline = self.outline;
+        // 独立的 `[TOC]` 段落展开为指向本页标题锚点的目录列表。
+        for block in &mut blocks {
+            let is_toc = matches!(
+                block,
+                Block::Paragraph { inlines } if inline_plain_text(inlines).trim().eq_ignore_ascii_case("[toc]")
+            );
+            if is_toc {
+                let items = outline
+                    .iter()
+                    .map(|item| ListItem {
+                        checked: None,
+                        blocks: vec![Block::Paragraph {
+                            inlines: vec![Inline::Link {
+                                url: format!("#{}", item.anchor),
+                                title: None,
+                                children: vec![Inline::Text {
+                                    text: item.title.clone(),
+                                }],
+                            }],
+                        }],
+                    })
+                    .collect();
+                *block = Block::List {
+                    ordered: false,
+                    start: None,
+                    items,
+                };
+            }
+        }
         RenderDocument {
             id: document_id,
             blocks,
-            outline: self.outline,
+            outline,
         }
     }
 }
@@ -435,7 +545,7 @@ fn non_empty(value: &str) -> Option<String> {
 }
 
 /// 简化 slug：保留字母数字（含中文）、下划线、连字符，空白折叠为连字符。
-fn slugify(text: &str) -> String {
+pub fn slugify(text: &str) -> String {
     let mut slug = String::new();
     let mut last_was_dash = true;
     for ch in text.trim().chars().flat_map(char::to_lowercase) {
@@ -461,24 +571,7 @@ fn slugify(text: &str) -> String {
 }
 
 fn plain_text(inlines: &[Inline]) -> String {
-    let mut out = String::new();
-    collect_plain(inlines, &mut out);
-    out
-}
-
-fn collect_plain(inlines: &[Inline], out: &mut String) {
-    for inline in inlines {
-        match inline {
-            Inline::Text { text } | Inline::Code { text } => out.push_str(text),
-            Inline::Emphasis { children }
-            | Inline::Strong { children }
-            | Inline::Strikethrough { children }
-            | Inline::Link { children, .. } => collect_plain(children, out),
-            Inline::Image { alt, .. } => out.push_str(alt),
-            Inline::SoftBreak | Inline::HardBreak => out.push(' '),
-            Inline::Html { .. } => {}
-        }
-    }
+    inline_plain_text(inlines)
 }
 
 #[cfg(test)]
@@ -514,7 +607,12 @@ fn main() {}
         assert_eq!(doc.id, "doc-1");
         assert_eq!(doc.blocks.len(), 9);
 
-        let Block::Heading { level, anchor, inlines } = &doc.blocks[0] else {
+        let Block::Heading {
+            level,
+            anchor,
+            inlines,
+        } = &doc.blocks[0]
+        else {
             panic!("first block should be heading");
         };
         assert_eq!(*level, 1);
@@ -566,7 +664,12 @@ fn main() {}
         };
         assert_eq!(plain_text(inlines), "已完成");
 
-        let Block::List { ordered: true, start: Some(1), items } = &doc.blocks[5] else {
+        let Block::List {
+            ordered: true,
+            start: Some(1),
+            items,
+        } = &doc.blocks[5]
+        else {
             panic!("ordered list expected");
         };
         assert_eq!(items.len(), 2);
@@ -606,5 +709,73 @@ fn main() {}
         let doc = parse_markdown("h", "# \n");
         assert_eq!(doc.outline.len(), 1);
         assert_eq!(doc.outline[0].anchor, "section");
+    }
+
+    #[test]
+    fn parses_tables_with_alignment_and_inline_formatting() {
+        let doc = parse_markdown(
+            "table",
+            "| Left | Center | Right |\n| :--- | :---: | ---: |\n| **a** | `b` | [c](https://example.com) |\n",
+        );
+        assert_eq!(doc.blocks.len(), 1);
+        assert!(doc.outline.is_empty());
+        let Block::Table {
+            alignments,
+            header,
+            rows,
+        } = &doc.blocks[0]
+        else {
+            panic!("table expected");
+        };
+        assert_eq!(
+            alignments,
+            &vec![Alignment::Left, Alignment::Center, Alignment::Right]
+        );
+        assert_eq!(header.len(), 3);
+        assert_eq!(inline_plain_text(&header[0]), "Left");
+        assert_eq!(inline_plain_text(&header[1]), "Center");
+        assert_eq!(inline_plain_text(&header[2]), "Right");
+        assert_eq!(rows.len(), 1);
+        assert!(matches!(rows[0][0][0], Inline::Strong { .. }));
+        assert!(matches!(rows[0][1][0], Inline::Code { .. }));
+        assert!(matches!(rows[0][2][0], Inline::Link { .. }));
+        assert_eq!(inline_plain_text(&rows[0][2]), "c");
+    }
+
+    #[test]
+    fn expands_toc_placeholder_to_anchor_links() {
+        let doc = parse_markdown("toc", "# 开始\n\n[TOC]\n\n## 指南\n\n### 深入\n\n## 指南\n");
+        assert_eq!(doc.outline.len(), 4);
+        assert_eq!(doc.blocks.len(), 5);
+        let Block::List {
+            ordered: false,
+            items,
+            ..
+        } = &doc.blocks[1]
+        else {
+            panic!("toc list expected");
+        };
+        assert_eq!(items.len(), 4);
+        let expected = [
+            ("#开始", "开始"),
+            ("#指南", "指南"),
+            ("#深入", "深入"),
+            ("#指南-1", "指南"),
+        ];
+        for (item, (url, title)) in items.iter().zip(expected) {
+            let Block::Paragraph { inlines } = &item.blocks[0] else {
+                panic!("toc item paragraph expected");
+            };
+            let Inline::Link {
+                url: actual,
+                children,
+                ..
+            } = &inlines[0]
+            else {
+                panic!("toc item link expected");
+            };
+            assert_eq!(actual, url);
+            assert_eq!(inline_plain_text(children), title);
+        }
     }
 }

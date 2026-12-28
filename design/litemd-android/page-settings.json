@@ -1,0 +1,44 @@
+{
+  "screens": {
+    "library.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    },
+    "search.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    },
+    "transfer.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    },
+    "settings.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    },
+    "reader.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    },
+    "outline.html": {
+      "original": {
+        "kind": "app",
+        "size": "390x844"
+      }
+    }
+  },
+  "devices": [
+    "390x844"
+  ],
+  "format": "dsh-design-studio/page-settings@1"
+}

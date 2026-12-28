@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-state="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app 390x844">
+  <meta name="dsh-states" content="light:日间, dark:夜间">
+  <title>阅读设置 · LiteMD</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="phone">
+    <c-statusbar></c-statusbar>
+    <c-appbar title="阅读设置" back="reader.html">
+      <a class="m-done" href="reader.html">完成</a>
+    </c-appbar>
+
+    <main class="m-scroll m-settings">
+      <div class="m-group-title">外观</div>
+      <div class="m-card">
+        <div class="m-row">
+          <div class="m-row-label"><strong>主题</strong><span>浅色、深色，或跟随系统</span></div>
+          <div class="m-segmented" role="group" aria-label="主题">
+            <button type="button" class="is-active" data-theme-opt="light">浅色</button>
+            <button type="button" data-theme-opt="dark">深色</button>
+            <button type="button">跟随</button>
+          </div>
+        </div>
+        <a class="m-row-link" href="settings.html#language">
+          <div class="m-row-label"><strong>界面语言</strong><span>默认中文，可切换 English</span></div>
+          <span class="m-row-value">中文 <svg class="icon chev" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-right-outline"></use></svg></span>
+        </a>
+      </div>
+
+      <div class="m-group-title">阅读</div>
+      <div class="m-card">
+        <a class="m-row-link" href="settings.html#font">
+          <div class="m-row-label"><strong>正文字体</strong><span>标题层级不随字体变化</span></div>
+          <span class="m-row-value" style="font-family: var(--font-serif);">宋体 <svg class="icon chev" aria-hidden="true"><use href="icons.svg#ic-tabler-chevron-right-outline"></use></svg></span>
+        </a>
+        <div class="m-row" id="font">
+          <div class="m-row-label"><strong>字号</strong><span>正文与界面文字同步缩放</span></div>
+          <div class="m-stepper" aria-label="字号">
+            <button type="button" aria-label="减小字号">−</button>
+            <output>16 px</output>
+            <button type="button" aria-label="增大字号">+</button>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-row-label"><strong>行距</strong><span>段内行与行的距离</span></div>
+          <div class="m-range">
+            <input type="range" min="1.4" max="2.2" step="0.1" value="1.9" aria-label="行距">
+            <output>1.9</output>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-row-label"><strong>内容宽度</strong><span>默认跟随屏幕，可限制为 800px</span></div>
+          <div class="m-range">
+            <input type="range" min="600" max="1200" step="40" value="800" aria-label="内容宽度">
+            <output>800</output>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-row-label"><strong>代码高亮</strong><span>关闭后代码保持等宽与缩进</span></div>
+          <label class="switch" aria-label="代码高亮">
+            <input type="checkbox" checked>
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="m-group-title" id="language">通用</div>
+      <div class="m-card">
+        <div class="m-row">
+          <div class="m-row-label"><strong>自动检查更新</strong><span>启动后每天最多检查一次</span></div>
+          <label class="switch" aria-label="自动检查更新">
+            <input type="checkbox" checked>
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </label>
+        </div>
+        <div class="m-row">
+          <div class="m-row-label"><strong>启动时继续上次阅读</strong><span>打开应用直接回到上次的位置</span></div>
+          <label class="switch" aria-label="启动时继续上次阅读">
+            <input type="checkbox" checked>
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </label>
+        </div>
+      </div>
+
+      <p class="m-settings-note">更改会自动保存到本机 · LiteMD 0.1.0</p>
+    </main>
+    <c-safe-bottom></c-safe-bottom>
+  </div>
+</body>
+</html>

@@ -1,59 +1,70 @@
 package com.litemd.reader
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import uniffi.litemd_ffi.coreVersion
-import uniffi.litemd_ffi.parseMarkdownJson
-import uniffi.litemd_ffi.renderBlocksJson
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
+    private var controller: LiteMdController? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    val result = remember {
-                        runCatching {
-                            val documentJson = parseMarkdownJson(
-                                "android-smoke",
-                                "# 标题\n\nHello **world**\n",
-                            )
-                            val blocksJson = renderBlocksJson(documentJson, 0u, 1u)
-                            Triple(coreVersion(), documentJson, blocksJson)
-                        }
-                    }
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(24.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text("LiteMD", style = MaterialTheme.typography.headlineMedium)
-                        Spacer(Modifier.height(12.dp))
-                        result.fold(
-                            onSuccess = { (version, documentJson, blocksJson) ->
-                                Text("core $version")
-                                Text("document ${documentJson.length} chars")
-                                Text("blocks $blocksJson")
-                            },
-                            onFailure = { error ->
-                                Text("native lib unavailable: ${error.message}")
-                            },
-                        )
-                    }
+            val app = remember { LiteMdController(applicationContext) }
+            controller = app
+            DisposableEffect(Unit) {
+                onDispose { app.dispose() }
+            }
+            LaunchedEffect(Unit) {
+                if (savedInstanceState == null) handleIncoming(intent)
+            }
+            val dark = when (app.prefs.theme) {
+                ThemePreference.Light -> false
+                ThemePreference.Dark -> true
+                ThemePreference.System -> isSystemInDarkTheme()
+            }
+            SideEffect {
+                val bars = WindowCompat.getInsetsController(window, window.decorView)
+                bars.isAppearanceLightStatusBars = !dark
+                bars.isAppearanceLightNavigationBars = !dark
+            }
+            LiteMdApp(app)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncoming(intent)
+    }
+
+    private fun handleIncoming(intent: Intent?) {
+        when (intent?.action) {
+            Intent.ACTION_VIEW -> intent.data?.let { controller?.openUri(it, persist = false) }
+            Intent.ACTION_SEND -> {
+                val shared: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                }
+                if (shared != null) {
+                    controller?.openShared(shared)
+                } else {
+                    intent.getStringExtra(Intent.EXTRA_TEXT)
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { controller?.importSharedText(it) }
                 }
             }
         }
