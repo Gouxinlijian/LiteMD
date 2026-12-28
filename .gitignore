@@ -24,3 +24,6 @@ DerivedData/
 *.jks
 *.keystore
 signing.env.json
+
+# 本地构建输出
+/build/

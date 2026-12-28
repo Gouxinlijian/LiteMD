@@ -1,3 +1,3 @@
 fn main() {
-    println!("litemd xtask");
+    uniffi::uniffi_bindgen_main();
 }
