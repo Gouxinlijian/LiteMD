@@ -1,0 +1,16 @@
+[package]
+name = "litemd-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "litemd_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+litemd-core.workspace = true
+litemd-storage.workspace = true
+litemd-transfer.workspace = true

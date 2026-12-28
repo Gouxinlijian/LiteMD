@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/litemd-core",
+    "crates/litemd-storage",
+    "crates/litemd-transfer",
+    "crates/litemd-ffi",
+    "crates/litemd-cli",
+    "crates/xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["liHaiTao"]
+
+[workspace.dependencies]
+litemd-core = { path = "crates/litemd-core" }
+litemd-storage = { path = "crates/litemd-storage" }
+litemd-transfer = { path = "crates/litemd-transfer" }

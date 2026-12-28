@@ -1,0 +1,26 @@
+# Rust
+/target/
+**/target/
+
+# 系统 / IDE
+.DS_Store
+.idea/
+*.local
+
+# 构建与发布产物
+/release/
+/dist/
+apps/android/.gradle/
+apps/android/local.properties
+apps/android/**/build/
+apps/windows/**/bin/
+apps/windows/**/obj/
+apps/windows/bin/
+apps/windows/obj/
+.build/
+DerivedData/
+
+# 签名与私钥（绝不入库）
+*.jks
+*.keystore
+signing.env.json
