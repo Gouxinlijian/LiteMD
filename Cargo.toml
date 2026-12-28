@@ -18,5 +18,3 @@ authors = ["liHaiTao"]
 
 [workspace.dependencies]
 litemd-core = { path = "crates/litemd-core" }
-litemd-storage = { path = "crates/litemd-storage" }
-litemd-transfer = { path = "crates/litemd-transfer" }
